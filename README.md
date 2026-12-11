@@ -5,6 +5,8 @@ Verzija 0.2.0 · 11. prosinca 2026. · Veter j.d.o.o.
 Autorski ogled za prezentaciju modela rada centra, programa i uključivanja mladih.
 Odgovarajući izvori su glavna specifikacija v1.0, razvojni standard v1.0 i završni prijedlog za Grad od 10. prosinca 2026.
 
+[Ogledna stranica MKC-a](https://petar0403.github.io/mkc-novi-marof-ogled/)
+
 ## Pokretanje
 
 Samostalni HTML u artifacts može se otvoriti izravno u pregledniku.
@@ -28,17 +30,12 @@ Prilagodba je predviđena na širinama 540, 800 i 1100 piksela. Provedene provje
 Obje su fotografije lokalne. Vidi LICENSES.md.
 Korisničke prijave i poruke nikamo se ne šalju.
 
-Sites projekt appgprj_6b1c02eb642481919f29fecf2d01ad82.
-Manifest .openai/hosting.json postavljen je za mapu dist.
-Prijenos na udaljeni repozitorij nije uspio zbog mrežnog ograničenja. Nema potvrđene javne objave.
-Ne prikazivati očekivanu adresu kao aktivnu poveznicu.
-Pristupni tokeni nisu dio izvora ili paketa.
+## Objava i daljnji rad
 
-## Daljnji rad
+Razvojni kod i tema spremljeni su u [privatni repozitorij](https://github.com/Petar0403/veter-mkc-novi-marof). Za prikaz se koristi [javni repozitorij](https://github.com/Petar0403/mkc-novi-marof-ogled). GitHub Pages objavljuje korijen grane main javnog repozitorija. U njemu su samo index.html i mapa assets iz dist. Privatna grana gh-pages nije izvor javnog prikaza.
 
-Provjeriti izgled na fizičkom mobitelu, testirati temu u zasebnom WordPressu i završiti Sites objavu kroz podržani postupak kada mrežni pristup bude dostupan.
-Pročitati PROGRESS.md i TESTS.md. Aktualni poslovni dokumenti ostaju u projektnoj mapi i Library.
+1. Za daljnji rad preuzeti privatni main u zasebnu mapu. Lokalna povijest prije prvog prijenosa ostaje sačuvana odvojeno. Ne prepisivati udaljenu povijest prisilnim prijenosom.
+2. Nakon izmjena izraditi i provjeriti dist. Izmjene u privatnom repozitoriju ne pokreću javnu objavu.
+3. Za objavu nove verzije prenijeti samo provjereni sadržaj dist u javni repozitorij, provjeriti GitHub Actions i otvoriti javnu poveznicu.
 
-## Prijenos
-
-Za zaseban privatni repozitorij koristiti razvojni paket. U javni korijen statičkog poslužitelja prenijeti samo sadržaj dist, s datotekom index.html i mapom assets. Za GitHub Pages pripremljen je zaseban statički ZIP. Tu mogućnost koristiti samo uz odobrenje objave na toj platformi i prema dostupnom planu. WordPress temu instalirati isključivo iz zasebnog paketa teme u testni WordPress.
+Projekt Sites ostao je bez objavljene verzije. Poslovna dokumentacija čuva se zasebno. Za daljnju provjeru testirati prikaz na fizičkom mobitelu i instalirati temu u testni WordPress. Vidi PROGRESS.md i TESTS.md.
