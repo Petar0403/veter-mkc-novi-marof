@@ -1,0 +1,15 @@
+# Licence i izvori
+
+Izvorni kod teme i oglednog prikaza — Veter j.d.o.o., GPL-2.0-or-later.
+Tekst licence https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
+
+Nema preuzetih predložaka, vanjskih JavaScript biblioteka ni plaćenih dodataka.
+Naslov „Novi ritam.” izveden je izvornim SVG putanjama. Koriste se sustavni fontovi posjetitelja. Fontovi nisu uključeni u paket.
+
+Noćna fotografija pročelja © BorisMatijasec prema izvornim metapodacima, dostavio korisnik.
+Fotografija radionice iz javne galerije Varaždinske županije.
+Nije utvrđena otvorena licenca za njihovu daljnju uporabu. Prava ostaju njihovim nositeljima.
+Koriste se kao privremena podloga prema nalogu za prezentaciju.
+Za produkciju zamijeniti vlastitim fotografijama ili pribaviti odobrenje.
+Izvor https://varazdinska-zupanija.hr/vijesti/stara-skola-postala-novi-dom-mladih-novi-marof-otvorio-multifunkcionalni-centar-vrijedan-1-5-milijuna-eura.html
+Provjereno 11. prosinca 2026.
