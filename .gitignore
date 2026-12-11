@@ -1,0 +1,7 @@
+/artifacts/
+/tools/research.py
+/tools/contacts.py
+/node_modules/
+*.log
+.env
+.env.*
