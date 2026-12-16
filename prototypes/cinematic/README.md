@@ -1,0 +1,20 @@
+# MKCZ — Stara škola. Novi ritam. · razvojni koncept 0.3.0
+16. prosinca 2026. · Veter j.d.o.o.
+
+## Pokretanje
+Otvori `index.html` iz ove mape u Chromeu ili Edgeu. Sve su slike i skripte lokalne.
+Za samostalni HTML bez dodatnih datoteka iz korijena repozitorija pokreni:
+```sh
+python prototypes/cinematic/tools/package.py
+```
+Otvori `artifacts/MKCZ_Cinematic_0.3.0.html`. Nema instalacije ili mrežnog slanja obrazaca.
+
+## Kreativni postupak
+Veter Smjer: između filmske fotografije, svijetlog zajedničkog prostora i kulturnog plakata direktor je odabrao filmski smjer. Prvi kadar koristi stvarno pročelje i snažnu tipografiju, s jasnim putem prema programu. Druga dva smjera nisu implementirana. Radni tipografski znak MKCZ nije odobren gradski identitet.
+Veter Pokret: spokojan početni kadar → jednokratno otkrivanje pročelja (1,65 s, skaliranje/prozirnost) → prirodan prijelaz prema programu. Diskretna promjena položaja prati miš na širem zaslonu. Sve akcije vidljive odmah; bez preuzimanja pomicanja i bez zvuka. Dodir ima miran kadar, a smanjeno kretanje i ručno zaustavljanje poništavaju pokrete.
+Veter Kritika: pregled stvarnih desktop i mobilnih snimaka nije dovršen zbog nedostupnog izvršnog Chromiuma i zabrane lokalnih URL-ova u povezanom pregledniku. Design Score: neocijenjeno do stvarnog prikaza.
+
+## Granice
+Izolirana kopija funkcionalnog ogleda 0.2.0 radi očuvanja javnog prikaza i postojećeg WordPress generatora do odobrenja smjera. Pravila rezervacije ostala su doslovno jednaka; izmjene JS-a odnose se na pokret i izvore. Demonstracijski termini, prijave i ideje nisu stvarni.
+Fotografije u assets/centar.webp i assets/ulaz.webp mogu se zamijeniti novim optimiziranim autorskim fotografijama; nakon zamjene provjeriti omjer, položaj kadra, veličinu i čitljivost. Izvornici ostaju izvan repozitorija.
+Nema dodatnih ovisnosti, ne koristiti build.py iz korijena za ovaj koncept. WordPress tema nije izmijenjena.

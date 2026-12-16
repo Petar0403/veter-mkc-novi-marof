@@ -1,0 +1,39 @@
+// Provjera izoliranog lokalnog ogleda. Potrebni su Playwright i Chrome.
+const {chromium}=require('playwright'),assert=require('node:assert/strict');
+const {pathToFileURL}=require('node:url'),path=require('node:path');
+(async()=>{
+ const browser=await chromium.launch({...(process.env.CHROMIUM ? {executablePath:process.env.CHROMIUM} : {channel:'chrome'}),headless:true});
+ try {
+ for (const width of [390,1440,320]){
+ const mobile=width<720;
+ const page=await browser.newPage({viewport:{width,height:mobile?844:900},isMobile:mobile,hasTouch:mobile,reducedMotion:'reduce'});
+ const errors=[];
+ page.on('pageerror',e=>errors.push(e.message));
+ await page.route(/^https?:/,route=>{errors.push(route.request().url());return route.abort()});
+ page.setDefaultTimeout(3500);
+ const el=s=>page.locator(s),click=s=>el(s).click(),msg=async(s,word)=>assert.ok((await el(s).innerText()).includes(word),s+' '+word);
+ const close=async()=>{await page.keyboard.press('Escape');await el('dialog').waitFor({state:'hidden'})};
+ const fits=async s=>assert.ok(await el(s).evaluate(e=>e.scrollWidth<=e.clientWidth+1),s+' izvan prikaza');
+ await page.goto(pathToFileURL(path.resolve(width===1440?'prototypes/cinematic/index.html':'artifacts/MKCZ_Cinematic_0.3.0.html')).href);
+ await page.locator('.space-photo').scrollIntoViewIfNeeded(); await page.evaluate(async()=>{for(const i of document.images)await i.decode()}); await page.evaluate(()=>window.scrollTo(0,0));
+ await fits('html');assert.ok(await page.evaluate(()=>[...document.images].every(i=>i.naturalWidth>0)));
+ await click('[data-slide="film"]');await msg('.featured','kratkog filma');await click('.featured');await fits('dialog');
+ await click('#join-form [type=submit]');await msg('#join-result','zabilježena');
+ await click('#join-form [type=submit]');await msg('#join-result','otkazana');
+ const [file]=await Promise.all([page.waitForEvent('download'),click('[data-save-event]')]);assert.equal(file.suggestedFilename(),'mkc-ogled-film.ics');await close();
+ if(mobile){await click('.menu-toggle');await page.keyboard.press('Escape');assert.equal(await el('.menu-toggle').getAttribute('aria-expanded'),'false');await click('.menu-toggle')}
+ await click('.reserve');await fits('dialog');await click('[data-hour="17"]');
+ const submit='#booking-form [type=submit]';
+ await click(submit);await msg('#booking-result','zauzet');
+ await click('[data-hour="18"]');await click(submit);await msg('#booking-result','potvrđen');
+ await click(submit);await msg('#booking-result','zauzet');await close();
+ await click('.beacon');await msg('#dialog-content','18:00 – 19:00 · Radionički');await fits('dialog');await close();
+ await click('.idea-btn');await el('input[name=title]').fill('<b>Filmski klub</b>');await el('textarea').fill('Nakon škole pogledali bismo kratki film.');await click('#idea-form [type=submit]');await msg('#idea-result','<b>Filmski');assert.equal(await el('#idea-result b').count(),0);await close();
+ await click('[data-filter=znanje]');assert.equal(await el('.event-row:visible').count(),1);
+ await click('[data-filter=all]');assert.equal(await el('.event-row:visible').count(),4);
+ await click('[data-open=music]');await msg('#dialog-content','Soba nije prikazana kao spremna');await close();
+ await page.reload();await click('.beacon');assert.ok(!(await el('#dialog-content').innerText()).includes('18:00 – 19:00 · Radionički'));await close();
+ assert.deepEqual(errors,[]);console.log(width+' px · provjere prolaze, nema vanjskih zahtjeva.');await page.close();
+ }
+ } finally {await browser.close()}
+})().catch(err=>{console.error(err.message.slice(0,800));process.exitCode=1});

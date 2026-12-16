@@ -12,3 +12,10 @@
 [Ogledna stranica MKC-a](https://petar0403.github.io/mkc-novi-marof-ogled/) · 0.2.0
 
 Stablo privatnog prijenosa a20e1d0 odgovara lokalnoj verziji 3001f23. Stablo javnog prijenosa 547181b odgovara mapi dist u toj verziji. Ponovljeno je svih 16 testova pravila rezervacije. GitHub je potvrdio [uspješnu objavu](https://github.com/Petar0403/mkc-novi-marof-ogled/actions/runs/48813562202). U Chromeu su provjereni noćna fotografija, naslov te otvaranje i zatvaranje tjednog kalendara znakom plus na pročelju i gumbom za zatvaranje.
+
+## 0.3.0 — izdvojeni filmski koncept · 16.12.2026.
+- Postojeći `node tools/test.js`: 16/16 prolazi nakon ispravke radnog direktorija. Usporedba `rules.js` potvrđuje da je kopija u konceptu identična.
+- `node --check prototypes/cinematic/assets/demo.js`: prolazi; paketna skripta potvrđuje jedinstvene ID-ove, 11 postojećih unutarnjih poveznica, 6 lokalnih resursa, jednu H1 oznaku, noindex, hrvatski jezik, samostalni HTML i odsutnost mrežnog slanja/pohrane u skripti.
+- Testni preglednik nedostupan: /usr/bin/chromium pokazuje na nepostojeći /opt/codex/browsers/chromium. Povezani Chrome odbija lokalni file: URL. Nisu izvršeni stvarni interakcijski ni vizualni testovi novog koncepta. Pripremljene prilagođene skripte browser.cjs i visual.cjs za lokalno izvršenje bez ponovnog razvoja.
+- Iz korijena: `python prototypes/cinematic/tools/package.py`, zatim `node prototypes/cinematic/tools/browser.cjs` i `node prototypes/cinematic/tools/visual.cjs` uz postojeći Playwright/Chrome (ili varijablu CHROMIUM s putanjom do izvršne datoteke). Skripte će provjeriti ključne tokove, širine uključujući 320–1920 px, snimke računala/mobitela, smanjeno kretanje i zaustavljanje. Ne proglašavati prolaz prije stvarnog izvršenja.
+- Veter Design Score nije dodijeljen. Potrebni vizualni pregled i ciljana korekcija, fizički telefon, sveobuhvatna pristupačnost i izvedbena mjerenja. WordPress, produkcija, javni repozitorij i stvarni podaci izvan opsega.

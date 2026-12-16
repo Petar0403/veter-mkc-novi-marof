@@ -1,0 +1,40 @@
+// Iz korijena repozitorija: node prototypes/cinematic/tools/visual.cjs
+const {chromium}=require('playwright'),assert=require('node:assert/strict');
+const {pathToFileURL}=require('node:url'),path=require('node:path'),fs=require('node:fs');
+(async()=>{
+ const browser=await chromium.launch({...(process.env.CHROMIUM?{executablePath:process.env.CHROMIUM}:{channel:'chrome'}),headless:true});
+ const dir='artifacts/cinematic-qa';fs.mkdirSync(dir,{recursive:true});
+ try {
+  for(const width of [320,360,390,768,1024,1440,1920]){
+   const page=await browser.newPage({viewport:{width,height:width<768?844:900},reducedMotion:'reduce'});
+   const errors=[];page.on('pageerror',e=>errors.push(e.message));
+   await page.route(/^https?:/,r=>{errors.push(r.request().url());return r.abort()});
+   await page.goto(pathToFileURL(path.resolve('prototypes/cinematic/index.html')).href);
+   await page.locator('.space-photo').scrollIntoViewIfNeeded();
+   await page.evaluate(async()=>{for(const image of document.images)await image.decode()});
+   await page.evaluate(()=>window.scrollTo(0,0));
+   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),width+' px: vodoravno prelijevanje');
+   assert.equal(await page.locator('h1').innerText(),'Stara škola.\nNovi ritam.');
+   assert.equal(await page.locator('.motion').isVisible(),false);
+   assert.deepEqual(errors,[]);
+   if([390,1440].includes(width)) {
+    await page.screenshot({path:dir+'/hero-'+width+'.png'});
+    await page.screenshot({path:dir+'/full-'+width+'.png',fullPage:true});
+   }
+   console.log(width+' px: slike, sadržaj, širina i smanjeno kretanje provjereni.');
+   await page.close();
+  }
+  const page=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:'no-preference'});
+  await page.goto(pathToFileURL(path.resolve('prototypes/cinematic/index.html')).href);
+  await page.mouse.move(350,350);
+  assert.notEqual(await page.locator('.film').evaluate(e=>e.style.translate),'');
+  await page.locator('.motion').click();
+  assert.equal(await page.locator('.motion').getAttribute('aria-pressed'),'true');
+  assert.equal(await page.locator('.film').evaluate(e=>e.style.translate),'');
+  await page.locator('.motion').click();
+  assert.equal(await page.locator('.motion').getAttribute('aria-pressed'),'false');
+  await page.locator('.sun-btn').focus();await page.keyboard.press('Enter');
+  assert.ok(page.url().endsWith('#program'));await page.close();
+  console.log('Pokret, zaustavljanje i tipkovnička aktivacija programa: provjereni.');
+ } finally {await browser.close()}
+})().catch(err=>{console.error(err.message);process.exitCode=1});

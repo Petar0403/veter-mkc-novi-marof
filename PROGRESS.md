@@ -8,3 +8,12 @@
 - Pokretanje i pakiranje opisani su u README.md. Samostalni HTML s obje fotografije dostupan je i bez mreže.
 - Sljedeći zadatak je provjeriti temu u izoliranom WordPressu i potvrditi naslov, oba retka u prilagodniku, mobilni izbornik, prikaz sadržaja i obrasce. Isprobati na stvarnom telefonu.
 - Prije produkcije Grad mora potvrditi identitet, pristup prostorima, model odgovornosti i programe. Posebno provjeriti prava fotografija. Stvarne prijave, ovlasti, obavijesti i pohrana nisu implementirane.
+
+## 16. prosinca 2026. · MKCZ Cinematic 0.3.0
+- Polazni privatni main 3475435b9db1f680bdf0226ea727ed814d344806, provjeren na GitHubu. Specifikacija i razvojni standard 1.0; AI standard 1.0; odabrani filmski smjer potvrđen u razgovoru.
+- Dovršen izdvojeni lokalni prototip u prototypes/cinematic, s autorskim privremenim WebP fotografijama, tipografskim znakom MKCZ, uvodom, zasebnim mobilnim rasporedom, zaustavljanjem pokreta i zadržanom oglednom funkcionalnošću. Izvorna verzija src/dist i WordPress nisu mijenjani. Nema javne objave, instalacija ili novih troškova.
+- 16/16 logičkih scenarija prolazi; pravila identična; sintaksa i struktura samostalnog HTML-a prolaze. Vizualni i preglednički regresijski testovi blokirani nedostupnim lokalnim izvršnim preglednikom; stvarni prikaz i Design Score neocijenjeni.
+- Model High prema direktoru; početna preostala kvota 65 %, završna nije izmjerena. Jedan agent, pristup datotekama, GitHub i terminal. Bez novih ovisnosti.
+- Sljedeći zadatak: direktor otvara samostalni HTML u Chromeu ili lokalni prototip u razvojnom repozitoriju. Pokrenuti pripremljene pregledničke testove i pregledati desktop/mobilne snimke. Kriteriji: bez prelijevanja i pogrešaka, potvrđeni ogledni tokovi, čitljiv naslov i dostupne radnje, bez pokreta kod smanjenog kretanja. Tek nakon prihvata koncepta integrirati u src/dist/WordPress te zamijeniti privremene fotografije novim RAW obradama. Javna objava zahtijeva zasebno odobrenje.
+
+- Razvojna grana: cinematic-0.3.0; polazni commit naveden iznad. Samostalni HTML predviđen za osobni pregled.

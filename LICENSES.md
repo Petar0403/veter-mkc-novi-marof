@@ -13,3 +13,6 @@ Koriste se kao privremena podloga prema nalogu za prezentaciju.
 Za produkciju zamijeniti vlastitim fotografijama ili pribaviti odobrenje.
 Izvor https://varazdinska-zupanija.hr/vijesti/stara-skola-postala-novi-dom-mladih-novi-marof-otvorio-multifunkcionalni-centar-vrijedan-1-5-milijuna-eura.html
 Provjereno 11. prosinca 2026.
+
+## Zasebni koncept MKCZ 0.3.0 (16.12.2026.)
+Obje fotografije u prototypes/cinematic/assets (centar.webp iz IMG_4646 i ulaz.webp iz IMG_4648) dostavio je i snimio direktor, koji je u razgovoru potvrdio sva prava korištenja. WebP inačice služe privremenom razvojnom prikazu; nema novih vanjskih fontova ili biblioteka. Prava fotografija nisu dio GPL licence koda. Ovaj odvojeni koncept ne koristi prethodne fotografije nerazjašnjenih prava; stari prikaz ostaje neizmijenjen.
