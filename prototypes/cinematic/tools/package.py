@@ -19,7 +19,7 @@ assert all((root/a).is_file() for a in p.assets)
 assert html.count('<h1 ')==1 and '<html lang="hr">' in html and 'noindex,nofollow,noarchive' in html
 one=html.replace('<link rel="stylesheet" href="assets/site.css">','<style>'+css+'</style>')
 scripts=[]
-for name in ['rules.js','demo.js']:
+for name in ['rules.js','schedule.js','demo.js']:
     one=one.replace('<script src="assets/'+name+'" defer></script>','')
     scripts.append('<script>'+ (root/'assets'/name).read_text(encoding='utf8')+'</script>')
 one=one.replace('</body>','\n'.join(scripts)+'\n</body>')
@@ -28,8 +28,8 @@ for name in ['mark.svg','centar.webp','ulaz.webp']:
     one=one.replace('assets/'+name,uri)
 assert not re.search(r'(?:src|href)="assets/',one)
 assert not re.search(r'(?:src|href)="(?:http|https)://[^"]+\.(?:js|css|webp|jpg)"',one)
-assert all(x not in scripts[1] for x in ['fetch(','XMLHttpRequest','localStorage','sessionStorage','document.cookie'])
-out=root.parents[1]/'artifacts/MKCZ_Cinematic_0.4.3.html'
+assert all(all(x not in script for script in scripts) for x in ['fetch(','XMLHttpRequest','localStorage','sessionStorage','document.cookie'])
+out=root.parents[1]/'artifacts/MKCZ_Cinematic_0.5.0.html'
 out.parent.mkdir(exist_ok=True)
 out.write_text(one,encoding='utf8')
 print(f'Struktura: {len(p.anchors)} unutarnjih poveznica; {len(set(p.assets))} resursa. Samostalni HTML: {out.stat().st_size} B.')

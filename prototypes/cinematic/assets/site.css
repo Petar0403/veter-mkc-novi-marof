@@ -1031,3 +1031,45 @@ body{background:var(--paper)}
  body:not(.still) .studio-visual.is-playing:hover .studio-wave i:nth-child(odd) {scale:1 1.12;filter:brightness(1.2);}
  body:not(.still) .studio-visual.is-playing:hover .studio-wave i:nth-child(even) {scale:1 .8;}
 }
+
+/* 0.5.0 — interaktivni ogled tjedna, detalj aktivnosti i dostupnost prostora. */
+.calendar-period{color:var(--muted)}
+.calendar-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin:20px 0 25px}
+.calendar-day{min-width:0;min-height:56px;padding:6px 2px;background:transparent;border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15;font-size:.7rem;gap:6px}
+.calendar-day strong{font-size:1.15rem;font-weight:800}
+.calendar-all{grid-column:1/-1;min-height:44px;display:grid;place-items:center;font-size:.85rem;font-weight:700}
+.calendar-day[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--sun)}
+.calendar-day:hover:not([aria-pressed=true]){background:#f5d54740}
+.calendar-events li{display:grid;gap:5px;padding:13px 0}
+.calendar-events li strong{font-size:1.08rem;line-height:1.25}
+.calendar-events li .calendar-event-time{font-weight:700;color:var(--ink)}
+.calendar-events li button{justify-self:start;min-height:44px;font-size:.82rem}
+.calendar-rooms{display:grid;gap:16px;margin:14px 0}
+.calendar-room{border:1px solid var(--line);padding:12px;min-width:0}
+.calendar-room>strong{display:block;font-size:.9rem;margin-bottom:10px}
+.calendar-slots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+.calendar-slot{display:flex;align-items:center;justify-content:center;flex-direction:column;min-width:0;min-height:55px;gap:4px;padding:6px 3px;border:1px solid var(--line);text-align:center;line-height:1.3}
+.calendar-slot strong{font-size:.77rem;white-space:normal;font-weight:700}
+.calendar-slot span{font-size:.71rem}
+.calendar-slot.is-free{background:#f5d54730;border-color:#aaa16b}
+.calendar-slot.is-free:hover{background:var(--sun);color:var(--ink)}
+.calendar-slot.is-busy,.slot.slot-busy,.slot.slot-program{background:#e8e7df;color:#64635a}
+.slot.slot-free{background:#f5d54730;border-color:#aaa16b}
+.slot[aria-pressed=true]{background:var(--ink);color:var(--sun);border-color:var(--ink)}
+.slot.slot-unavailable{background:#e8e7df}
+.dialog-shell .calendar-empty,.dialog-shell .availability-note{font-size:.82rem;color:var(--muted);margin:8px 0 15px}
+.reserved-list{margin-bottom:0}
+.event-detail-meta{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:18px 0;border-block:1px solid var(--line);padding:14px 0}
+.event-detail-meta span,.event-detail-meta strong{display:block;font-size:.82rem;line-height:1.55}
+.event-detail-meta span{color:var(--muted);font-size:.75rem;margin-bottom:5px}
+.event-capacity{background:#f5d54725;padding:14px;display:grid;gap:8px;font-size:.85rem}
+.event-capacity>span:first-child{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.event-capacity progress{width:100%;height:9px;accent-color:#78712b}
+.event-joined{font-weight:700}
+.event-detail-actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px 16px}
+.event-detail-actions button{min-height:44px}
+@media(max-width:540px){
+ .calendar-days{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .calendar-slots{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .event-detail-meta{grid-template-columns:1fr;gap:10px}
+}

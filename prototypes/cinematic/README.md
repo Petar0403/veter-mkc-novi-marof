@@ -1,4 +1,4 @@
-# MKCZ — Stara škola. Novi ritam. · razvojni koncept 0.4.3
+# MKCZ — Stara škola. Novi ritam. · razvojni koncept 0.5.0
 16. prosinca 2026. · Veter j.d.o.o.
 
 ## Pokretanje
@@ -7,7 +7,7 @@ Za samostalni HTML bez dodatnih datoteka iz korijena repozitorija pokreni:
 ```sh
 python prototypes/cinematic/tools/package.py
 ```
-Otvori `artifacts/MKCZ_Cinematic_0.4.3.html`. Nema instalacije ili mrežnog slanja obrazaca.
+Otvori `artifacts/MKCZ_Cinematic_0.5.0.html`. Nema instalacije ili mrežnog slanja obrazaca.
 
 ## Kreativni postupak
 Veter Smjer: između filmske fotografije, svijetlog zajedničkog prostora i kulturnog plakata direktor je odabrao filmski smjer. Prvi kadar koristi stvarno pročelje i snažnu tipografiju, s jasnim putem prema programu. Druga dva smjera nisu implementirana. Radni tipografski znak MKCZ nije odobren gradski identitet.
@@ -36,3 +36,10 @@ Na cijelom zaslonu fotografija i naslov djelovali su preveliko, a pomak je otkri
 
 ## 0.4.3 — življi kadar i studio
 Prema video pregledu direktora kadar na širokom zaslonu povećan je oko 15 %, približen naslovu i ima mekše rubove, bez pomicanja samog okvira. Naslov je ostao veličine 0.4.2. Žuta linija ima jači stalni obris, sjaj i kratki svjetlosni segment koji prati istu SVG putanju. Stilizirani zvučni val radi kontinuirano uz različito trajanje i fazu pojedinih stupaca; reagira na miš, zastaje izvan vidljivog prikaza i ne reproducira zvuk. Smanjeno kretanje i ručno isključivanje animacija ostaju podržani.
+
+## 0.5.0 — interaktivni program i rezervacija
+Tjedni ogled 15.–21. veljače 2027. ima dnevne filtere, detalje aktivnosti, pregled dostupnosti dvaju oglednih prostora i izravan odabir slobodnog sata. Za radne dane ponuđeni su jednosatni termini 16–20 h; vikend u ovoj demonstraciji nema termina. Javni program koji se odvija u radioničkom prostoru blokira i djelomično preklapajući sat. Program „Ekipa za stolom” i susret mladih nemaju dodijeljen jedan od dva rezervabilna prostora, pa ih ne blokiraju. Ovo je odluka za ogled, ne utvrđeni raspored centra.
+
+Podaci su u assets/schedule.js, provjera se oslanja na postojeći rules.js. Detalji prikazuju vrijeme, mjesto, slobodna mjesta, oglednu prijavu/otkazivanje i preuzimanje termina. Izravni odabir iz kalendara unaprijed postavlja dan, prostor i sat, uz postojeća tri modela provjere. Samo potvrđeni ogledni termini mijenjaju kalendar u memoriji preglednika; zahtjevi na provjeru nisu stvarno poslani ili trajno pohranjeni. Nema korisničkih računa, baze podataka, obavijesti ni poslužiteljske kontrole istodobnosti.
+
+Iz korijena pokrenuti `node tools/test.js` i `node prototypes/cinematic/tools/schedule.test.cjs`. Lokalno otvoriti prototypes/cinematic/index.html (GitHub Desktop: Fetch/Pull origin). Uz postojeći Playwright i Chrome, preglednički test: `python prototypes/cinematic/tools/package.py`, potom `node prototypes/cinematic/tools/browser.cjs`. 

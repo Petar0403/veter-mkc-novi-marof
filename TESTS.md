@@ -48,3 +48,7 @@ Stablo privatnog prijenosa a20e1d0 odgovara lokalnoj verziji 3001f23. Stablo jav
 ## 0.4.3 — fotografski kadar, obris i zvučni val · 16.12.2026.
 - 16/16 logičkih scenarija, sintaksa JS i pregledničkih skripti, struktura paketa (12 unutarnjih poveznica i 6 lokalnih resursa) prolaze. Pravila rezervacije identična glavnom ogledu. Statički potvrđeni identična putanja triju SVG slojeva, 41 stupić, nepomični okvir i veza promatrača vidljivosti s animacijom.
 - Visual.cjs dopunjen provjerama svjetlosnog segmenta, neprekidne promjene amplitude, pauze izvan zaslona, odziva na miš i smanjenog kretanja. Pregledničke provjere nisu izvršene jer izvršni Chromium nije dostupan; vizualni prihvat u direktorovu lokalnom Chromeu preostaje.
+
+## 0.5.0 — kalendar i rezervacije · 16.12.2026.
+- 16/16 postojećih testova pravila; 23/23 novih scenarija zajedničkog rasporeda (djelomični preklop s programom, nepoznati prostor/datum, vikend, zauzeti/slobodni termin, zasebni prostori, sva tri modela, pristup, neopremljeni studio, osvježavanje oglednih podataka). Ukupno 39 provjera. Sintaksa JS i struktura paketa (12 unutarnjih poveznica i 7 lokalnih resursa) prolaze.
+- Browser.cjs proširen za filter dana/ideja, predodabir prostora, dana i sata iz kalendara, blokade javnog programa, potvrdu i povratak u ažurirani kalendar te vikend. Pregledničko izvršenje i mobilni izgled nisu provjereni zbog nedostupnog izvršnog Chromiuma. Bez tvrdnji o stvarnim rezervacijama, poslužiteljskoj sigurnosti ili istodobnosti.
