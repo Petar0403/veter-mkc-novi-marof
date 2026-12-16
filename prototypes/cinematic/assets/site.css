@@ -587,9 +587,11 @@ body:has(.night) .site-header {background:linear-gradient(180deg,#121310f5,#1213
 .film-photo {position:absolute;width:max(100%,150cqh);height:max(100%,66.6666667cqw);left:var(--photo-x);top:var(--photo-y);transform:translate(calc(-1 * var(--photo-x)),calc(-1 * var(--photo-y)));}
 .film-photo>img {display:block;height:100%;width:100%;object-fit:cover;filter:saturate(.88) contrast(1.02);}
 .film-outline {position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:1;color:var(--sun);}
-.film-outline path {stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;}
-.outline-rest {opacity:.13;}
-.outline-draw {stroke-dasharray:1;stroke-dashoffset:1;opacity:0;filter:drop-shadow(0 0 3px #ffd94ba8);}
+.film-outline path {stroke:currentColor;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;}
+.outline-rest {opacity:.40;filter:drop-shadow(0 0 2px #ffd94b80);}
+.outline-draw {stroke-dasharray:1;stroke-dashoffset:1;opacity:0;filter:drop-shadow(0 0 4px #ffd94bcc);}
+.outline-spark {color:#fff3b3;stroke-dasharray:.035 .965;stroke-dashoffset:.035;opacity:0;filter:drop-shadow(0 0 6px #ffdc39);}
+.film-outline .outline-spark {stroke-width:4.2;}
 
 .film-light {position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;opacity:.16;
  background:radial-gradient(ellipse 32% 22% at 39% 65%,#f4cf885e 0%,#eac38f21 45%,transparent 100%),
@@ -636,14 +638,21 @@ body:has(.night) .site-header {background:linear-gradient(180deg,#121310f5,#1213
  .film-photo>img {animation:cinema-reveal 1.65s cubic-bezier(.16,1,.3,1) both;}
  .film-light {animation:cinema-light 7s ease-in-out infinite alternate;}
  .outline-draw {animation:cinema-outline 12s cubic-bezier(.42,0,.2,1) .65s infinite;}
+ .outline-spark {animation:cinema-spark 12s cubic-bezier(.42,0,.2,1) .65s infinite;}
  @keyframes cinema-outline {
   0%,8%{stroke-dashoffset:1;opacity:0}
   12%{opacity:1}
   52%{stroke-dashoffset:0;opacity:.97}
-  70%{stroke-dashoffset:0;opacity:.8}
-  94%,100%{stroke-dashoffset:0;opacity:0}
+  70%{stroke-dashoffset:0;opacity:.85}
+  94%,100%{stroke-dashoffset:0;opacity:.25}
  }
 
+ @keyframes cinema-spark {
+  0%,8%{stroke-dashoffset:.035;opacity:0}
+  12%{opacity:1}
+  52%{stroke-dashoffset:-.965;opacity:1}
+  57%,100%{stroke-dashoffset:-.965;opacity:0}
+ }
  @keyframes cinema-reveal {from{opacity:.52} to{opacity:1}}
  @keyframes cinema-camera {
   from{transform:scale(1.01) translate3d(0,0,0)}
@@ -656,13 +665,14 @@ body:has(.night) .site-header {background:linear-gradient(180deg,#121310f5,#1213
  /* Zadržava se trenutačni kadar pri ručnoj pauzi, umjesto skoka na početak. */
  .still .film-frame {animation:cinema-camera 9s ease-in-out infinite alternate!important;animation-play-state:paused!important;}
  .still .film-light {animation:cinema-light 7s ease-in-out infinite alternate!important;animation-play-state:paused!important;}
+ .still .outline-spark {animation:cinema-spark 12s cubic-bezier(.42,0,.2,1) .65s infinite!important;animation-play-state:paused!important;}
  .still .outline-draw {animation:cinema-outline 12s cubic-bezier(.42,0,.2,1) .65s infinite!important;animation-play-state:paused!important;}
 }
 @media(prefers-reduced-motion:reduce) {
  .film-frame{transform:none;}
  .film-light{opacity:0;}
  .outline-draw{animation:none;opacity:0;}
- .outline-rest{opacity:.22;}
+ .outline-rest{opacity:.48;}
 }
 .program {padding-top:84px;padding-bottom:84px;}
 .program .section-top {align-items:end;}
@@ -876,8 +886,22 @@ body{background:var(--paper)}
 @media(prefers-reduced-motion:no-preference){
  body:not(.still) .reveal-on-scroll.is-revealed{animation:section-arrive .65s cubic-bezier(.16,1,.3,1) both}
  @keyframes section-arrive{from{transform:translateY(12px);opacity:.62}to{transform:none;opacity:1}}
- body:not(.still) .studio-visual.is-revealed .studio-wave i{animation:wave-arrive 1.5s cubic-bezier(.2,.8,.2,1) var(--delay,0s) both}
- @keyframes wave-arrive{0%{transform:scaleY(.08);opacity:.18}60%{transform:scaleY(1.05)}100%{transform:scaleY(1)}}
+ /* 0.4.3: neovisne, polagane amplitude; pauza izvan vidljivog prikaza. */
+ body:not(.still) .studio-wave i {
+  --beat:2.1s;animation:studio-rhythm var(--beat) ease-in-out infinite;
+  animation-delay:calc(-1 * var(--delay,0s));animation-play-state:paused;
+ }
+ body:not(.still) .studio-wave i:nth-child(3n){--beat:1.55s}
+ body:not(.still) .studio-wave i:nth-child(4n){--beat:2.75s}
+ body:not(.still) .studio-wave i:nth-child(7n){--beat:1.85s}
+ body:not(.still) .studio-visual.is-playing .studio-wave i{animation-play-state:running}
+ @keyframes studio-rhythm {
+  0%,100%{transform:scaleY(.46)}
+  24%{transform:scaleY(.92)}
+  48%{transform:scaleY(.61)}
+  70%{transform:scaleY(1.08)}
+  88%{transform:scaleY(.72)}
+ }
 }
 @media(max-width:900px){
  .section-inner .section-top{gap:22px;margin-bottom:34px}
@@ -986,10 +1010,10 @@ body{background:var(--paper)}
  .night h1 {font-size:clamp(3.2rem,5.75vw,7.2rem);}
 }
 @media screen and (min-width:901px) and (aspect-ratio > 9/10) {
- .film {inset:48% 1.5% auto auto;width:min(72%,1220px,118svh);height:auto;aspect-ratio:3/2;transform:translateY(-50%);}
+ .film {inset:48% .5% auto auto;width:min(83%,1410px,136svh);height:auto;aspect-ratio:3/2;transform:translateY(-50%);}
  .film:after {
-  background:linear-gradient(90deg,#121310 0%,#121310db 8%,#12131045 27%,transparent 46%,transparent 86%,#121310 100%),
-   linear-gradient(180deg,#121310 0%,#12131000 15%,transparent 75%,#121310 100%);
+  background:linear-gradient(90deg,#121310 0%,#121310dc 8%,#12131035 27%,transparent 41%,transparent 91%,#121310 100%),
+   linear-gradient(180deg,#121310 0%,#12131000 10%,transparent 82%,#121310 100%);
  }
 }
 @media screen and (max-width:900px),screen and (max-aspect-ratio:9/10) {
@@ -1000,4 +1024,10 @@ body{background:var(--paper)}
 }
 @media(prefers-reduced-motion:reduce) {
  .film-frame {translate:none!important;transition:none!important;}
+}
+
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+ body:not(.still) .studio-visual.is-playing .studio-wave i {transition:scale .35s ease,filter .35s ease;}
+ body:not(.still) .studio-visual.is-playing:hover .studio-wave i:nth-child(odd) {scale:1 1.12;filter:brightness(1.2);}
+ body:not(.still) .studio-visual.is-playing:hover .studio-wave i:nth-child(even) {scale:1 .8;}
 }

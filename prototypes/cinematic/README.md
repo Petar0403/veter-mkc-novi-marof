@@ -1,4 +1,4 @@
-# MKCZ — Stara škola. Novi ritam. · razvojni koncept 0.4.2
+# MKCZ — Stara škola. Novi ritam. · razvojni koncept 0.4.3
 16. prosinca 2026. · Veter j.d.o.o.
 
 ## Pokretanje
@@ -7,7 +7,7 @@ Za samostalni HTML bez dodatnih datoteka iz korijena repozitorija pokreni:
 ```sh
 python prototypes/cinematic/tools/package.py
 ```
-Otvori `artifacts/MKCZ_Cinematic_0.4.2.html`. Nema instalacije ili mrežnog slanja obrazaca.
+Otvori `artifacts/MKCZ_Cinematic_0.4.3.html`. Nema instalacije ili mrežnog slanja obrazaca.
 
 ## Kreativni postupak
 Veter Smjer: između filmske fotografije, svijetlog zajedničkog prostora i kulturnog plakata direktor je odabrao filmski smjer. Prvi kadar koristi stvarno pročelje i snažnu tipografiju, s jasnim putem prema programu. Druga dva smjera nisu implementirana. Radni tipografski znak MKCZ nije odobren gradski identitet.
@@ -33,3 +33,6 @@ Prema snimci direktora u visokom bočnom prikazu, naslijeđeni CSS za omjer stra
 
 ## 0.4.2 — stabilan fotografski kadar
 Na cijelom zaslonu fotografija i naslov djelovali su preveliko, a pomak je otkrivao rub fotografije. Foto okvir je nepomičan i izričito odrezuje sloj kamere; fotografija i žuti obris ostaju zajedno, uključujući pomak mišem. Na širokom zaslonu okvir je ograničen širinom i visinom prikaza uz izvorni omjer 3:2 i meke rubne prijelaze. Povećanje kamere je 1–4,5 %, umjesto 1,5–8,5 % uz dodatno naslijeđeno povećanje; naslov na širokom zaslonu približno 20 % manji. Na malim zaslonima ostaje odvojen prikaz teksta i slike. Sadržaj i postupci rezervacija nepromijenjeni. Lokalno osvježavanje: GitHub Desktop, grana cinematic-0.3.0, Fetch/Pull origin, u Chromeu Ctrl+F5.
+
+## 0.4.3 — življi kadar i studio
+Prema video pregledu direktora kadar na širokom zaslonu povećan je oko 15 %, približen naslovu i ima mekše rubove, bez pomicanja samog okvira. Naslov je ostao veličine 0.4.2. Žuta linija ima jači stalni obris, sjaj i kratki svjetlosni segment koji prati istu SVG putanju. Stilizirani zvučni val radi kontinuirano uz različito trajanje i fazu pojedinih stupaca; reagira na miš, zastaje izvan vidljivog prikaza i ne reproducira zvuk. Smanjeno kretanje i ručno isključivanje animacija ostaju podržani.

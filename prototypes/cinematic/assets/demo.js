@@ -71,6 +71,14 @@ if('IntersectionObserver' in window){
   })
  },{threshold:.12});
  sections.forEach(section=>observer.observe(section));
+ // Val je dekorativan; kontinuirano radi samo kad je njegov okvir vidljiv.
+ const studioVisual=$('.studio-visual');
+ if(studioVisual){
+  const studioObserver=new IntersectionObserver(entries=>{
+   entries.forEach(entry=>entry.target.classList.toggle('is-playing',entry.isIntersecting));
+  },{threshold:0});
+  studioObserver.observe(studioVisual);
+ }
 }
 const joined=new Set(),bookings=[{day:'2027-02-16',space:'workshop',start:17,end:18}];
 let selectedHour=null,currentEvent=null,lastOpener=null;

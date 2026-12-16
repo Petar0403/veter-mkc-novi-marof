@@ -19,6 +19,8 @@ const {pathToFileURL}=require('node:url'),path=require('node:path'),fs=require('
    assert.equal(await page.locator('.film-frame').evaluate(e=>getComputedStyle(e).animationName),'none');
    assert.equal(await page.locator('.film-light').evaluate(e=>getComputedStyle(e).opacity),'0');
    assert.equal(await page.locator('.outline-draw').evaluate(e=>getComputedStyle(e).animationName),'none');
+   assert.equal(await page.locator('.outline-spark').evaluate(e=>getComputedStyle(e).animationName),'none');
+   assert.equal(await page.locator('.studio-wave i').first().evaluate(e=>getComputedStyle(e).animationName),'none');
    for(const selector of ['.program','.spaces','.studio','.youth','.about','.info']){
     assert.ok(await page.locator(selector).evaluate(e=>e.scrollWidth<=e.clientWidth+1),width+' px: '+selector+' prelijeva');
    }
@@ -53,7 +55,7 @@ const {pathToFileURL}=require('node:url'),path=require('node:path'),fs=require('
   }
   const page=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:'no-preference'});
   await page.goto(pathToFileURL(path.resolve('prototypes/cinematic/index.html')).href);
-  for (const [selector, name] of [['.film-frame','cinema-camera'],['.film-light','cinema-light'],['.outline-draw','cinema-outline']]){
+  for (const [selector, name] of [['.film-frame','cinema-camera'],['.film-light','cinema-light'],['.outline-draw','cinema-outline'],['.outline-spark','cinema-spark']]){
    const motion=page.locator(selector);
    assert.equal(await motion.evaluate(e=>getComputedStyle(e).animationName),name);
    assert.equal(await motion.evaluate(e=>getComputedStyle(e).animationPlayState),'running');
@@ -76,10 +78,24 @@ const {pathToFileURL}=require('node:url'),path=require('node:path'),fs=require('
   await page.locator('.motion').click();
   assert.equal(await page.locator('.motion').getAttribute('aria-pressed'),'true');
   assert.equal(await page.locator('.film-frame').evaluate(e=>e.style.translate),'');
-  for(const selector of ['.film-frame','.film-light','.outline-draw'])assert.equal(await page.locator(selector).evaluate(e=>getComputedStyle(e).animationPlayState),'paused');
+  for(const selector of ['.film-frame','.film-light','.outline-draw','.outline-spark'])assert.equal(await page.locator(selector).evaluate(e=>getComputedStyle(e).animationPlayState),'paused');
   await page.locator('.motion').click();
   assert.equal(await page.locator('.motion').getAttribute('aria-pressed'),'false');
-  for(const selector of ['.film-frame','.film-light','.outline-draw'])assert.equal(await page.locator(selector).evaluate(e=>getComputedStyle(e).animationPlayState),'running');
+  for(const selector of ['.film-frame','.film-light','.outline-draw','.outline-spark'])assert.equal(await page.locator(selector).evaluate(e=>getComputedStyle(e).animationPlayState),'running');
+  const bar=page.locator('.studio-wave i').first();
+  const studio=page.locator('.studio-visual');
+  assert.equal(await bar.evaluate(e=>getComputedStyle(e).animationPlayState),'paused');
+  await studio.scrollIntoViewIfNeeded();
+  await page.waitForFunction(()=>document.querySelector('.studio-visual').classList.contains('is-playing'));
+  assert.equal(await bar.evaluate(e=>getComputedStyle(e).animationIterationCount),'infinite');
+  assert.equal(await bar.evaluate(e=>getComputedStyle(e).animationPlayState),'running');
+  const moved=await bar.evaluate(e=>{const a=e.getAnimations()[0];a.currentTime=0;const start=getComputedStyle(e).transform;a.currentTime=500;return start!==getComputedStyle(e).transform;});
+  assert.ok(moved,'Zvučni val ne mijenja amplitudu');
+  await studio.hover();
+  await page.waitForFunction(()=>getComputedStyle(document.querySelector('.studio-wave i')).scale!=='none');
+  await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
+  await page.waitForFunction(()=>!document.querySelector('.studio-visual').classList.contains('is-playing'));
+  assert.equal(await bar.evaluate(e=>getComputedStyle(e).animationPlayState),'paused');
   await page.locator('.sun-btn').focus();await page.keyboard.press('Enter');
   assert.ok(page.url().endsWith('#program'));await page.close();
   console.log('Pokret, zaustavljanje i tipkovnička aktivacija programa: provjereni.');

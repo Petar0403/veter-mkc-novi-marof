@@ -44,3 +44,7 @@ Stablo privatnog prijenosa a20e1d0 odgovara lokalnoj verziji 3001f23. Stablo jav
 - Ponovljeno 16/16 logičkih scenarija, sintaksa demo.js i pregledničkih skripti, paket (12 unutarnjih poveznica i 6 lokalnih resursa).
 - CSS: nepomični okvir s overflow:hidden i contain:paint, uklonjeno dodatno scale povećanje okvira; foto i SVG i dalje na zajedničkom sloju. Pomak mišem prenesen na unutarnji sloj; zadržane pauza i postavka smanjenog kretanja. Pripremljena provjera nepromijenjenih granica okvira tijekom ciklusa kamere i pomaka mišem, povećanja do 1.045 i 2560 × 1440 prikaza.
 - Izvršni Chromium i u ovoj sesiji nedostupan (skripta /usr/bin/chromium ne nalazi /usr/lib/chromium/chromium), pa preglednički regresijski testovi nisu izvršeni. Potrebna potvrda stvarnog kadra i animacije u direktorovu lokalnom Chromeu.
+
+## 0.4.3 — fotografski kadar, obris i zvučni val · 16.12.2026.
+- 16/16 logičkih scenarija, sintaksa JS i pregledničkih skripti, struktura paketa (12 unutarnjih poveznica i 6 lokalnih resursa) prolaze. Pravila rezervacije identična glavnom ogledu. Statički potvrđeni identična putanja triju SVG slojeva, 41 stupić, nepomični okvir i veza promatrača vidljivosti s animacijom.
+- Visual.cjs dopunjen provjerama svjetlosnog segmenta, neprekidne promjene amplitude, pauze izvan zaslona, odziva na miš i smanjenog kretanja. Pregledničke provjere nisu izvršene jer izvršni Chromium nije dostupan; vizualni prihvat u direktorovu lokalnom Chromeu preostaje.
