@@ -31,21 +31,38 @@ const iso=event=>event.date.slice(0,4)+'-'+event.date.slice(4,6)+'-'+event.date.
 const clock=t=>Number(t.slice(0,2))+Number(t.slice(2,4))/60;
 const programBlocks=()=>Object.values(events).filter(event=>event.space).map(event=>({day:iso(event),space:event.space,start:clock(event.start),end:clock(event.end)}));
 const occupancy=bookings=>[...programBlocks(),...bookings];
-const availability=(day,space,hour,bookings)=>{
- if(!isBookable(day)||!['workshop','meeting'].includes(space)||!hours.includes(hour))return 'unavailable';
- if(programBlocks().some(b=>b.day===day&&b.space===space&&hour<b.end&&hour+1>b.start))return 'program';
- return bookings.some(b=>b.day===day&&b.space===space&&hour<b.end&&hour+1>b.start)?'busy':'free';
+const validDuration=(hour,duration=1)=>hours.includes(hour)&&Number.isInteger(duration)&&duration>=1&&duration<=4&&hour+duration<=20;
+const past=(day,hour,now)=>Boolean(now&&(day<now.day||day===now.day&&hour<now.hour));
+const availability=(day,space,hour,bookings,duration=1,now=null)=>{
+ if(!isBookable(day)||!['workshop','meeting'].includes(space)||!validDuration(hour,duration)||past(day,hour,now))return 'unavailable';
+ if(programBlocks().some(b=>b.day===day&&b.space===space&&hour<b.end&&hour+duration>b.start))return 'program';
+ return bookings.some(b=>b.day===day&&b.space===space&&hour<b.end&&hour+duration>b.start)?'busy':'free';
 };
-const check=(q,bookings)=>{
- if(!isBookable(q.day)||!Object.hasOwn(spaces,q.space))return {status:'invalid',text:'Odaberi ponuđeni prostor i radni dan u oglednom razdoblju.'};
- return root.MkcRules.check({...q,bookings:occupancy(bookings)});
+const check=(q,bookings,now=null)=>{
+ const duration=q.duration??1;
+ if(!isBookable(q.day)||!Object.hasOwn(spaces,q.space)||!validDuration(q.hour,duration)||past(q.day,q.hour,now))return {status:'invalid',text:'Odaberi budući termin od jednog do četiri sata unutar oglednog radnog vremena 16–20 h.'};
+ if(q.space==='music')return root.MkcRules.check({...q,bookings:occupancy(bookings)});
+ const occupied=occupancy(bookings);
+ // Cijeli raspon je jedna rezervacija, a ne niz zasebnih prijava.
+ if(occupied.some(b=>b.day===q.day&&b.space===q.space&&q.hour<b.end&&q.hour+duration>b.start))return {status:'conflict',text:'Odabrani termin je zauzet, dijelom ili u cijelosti. Odaberi drugo vrijeme ili prostor.'};
+ return root.MkcRules.check({...q,bookings:occupied});
 };
+const ended=(day,end,now)=>day<now.day||day===now.day&&end<=now.hour;
+function expire(now,bookings,pending,joined){
+ let removed=0;
+ for(const [id,event] of Object.entries(events))if(ended(iso(event),clock(event.end),now)){delete events[id];joined.delete(id);removed++;}
+ for(let i=bookings.length-1;i>=0;i--)if(ended(bookings[i].day,bookings[i].end,now)){bookings.splice(i,1);removed++;}
+ for(const [id,entry] of pending)if(ended(entry.q.day,entry.q.hour+(entry.q.duration??1),now)){pending.delete(id);removed++;}
+ return removed;
+}
+const imageLimits={input:25*1024*1024,output:400*1024,maxSide:1600,maxPixels:80000000};
+const imageFormat=b=>b[0]===255&&b[1]===216&&b[2]===255?'jpeg':b[0]===137&&b[1]===80&&b[2]===78&&b[3]===71&&b[4]===13&&b[5]===10&&b[6]===26&&b[7]===10?'png':String.fromCharCode(...b.slice(0,4))==='RIFF'&&String.fromCharCode(...b.slice(8,12))==='WEBP'?'webp':null;
 const categories={kreativnost:'Radionica',znanje:'Predavanje',koncert:'Koncert',druzenje:'Druženje',ideje:'Ideje mladih',ostalo:'Ostalo'};
 const sortedEvents=()=>Object.entries(events).sort((a,b)=>a[1].date.localeCompare(b[1].date)||a[1].start.localeCompare(b[1].start));
 const validateAnnouncement=a=>Boolean(a&&typeof a.name==='string'&&a.name.trim().length>=3&&a.name.length<=100&&typeof a.description==='string'&&a.description.trim().length>=20&&a.description.length<=1000&&Object.hasOwn(categories,a.categoryKey)&&Number.isInteger(a.places)&&a.places>=1&&a.places<=100&&a.organizer?.trim().length>=2&&a.contact?.trim().length>=2&&['free','paid'].includes(a.price)&&['yes','no'].includes(a.registration));
 const makeEvent=(a,q)=>{
- if(!validateAnnouncement(a)||!isBookable(q.day)||!hours.includes(q.hour)||!['workshop','meeting'].includes(q.space))return null;
- return {name:a.name,description:a.description,categoryKey:a.categoryKey,category:categories[a.categoryKey],places:a.places,organizer:a.organizer,age:a.age||'Dobna skupina nije određena',price:a.price,registration:a.registration,detail:a.detail,equipment:a.equipment,image:a.image||'',space:q.space,location:spaces[q.space],date:q.day.replaceAll('-',''),day:dayInfo(q.day).name+', '+formatDate(q.day),time:q.hour+':00 – '+(q.hour+1)+':00',start:q.hour+'0000',end:(q.hour+1)+'0000'};
+ if(!validateAnnouncement(a)||!isBookable(q.day)||!validDuration(q.hour,q.duration??1)||!['workshop','meeting'].includes(q.space))return null;
+ return {name:a.name,description:a.description,categoryKey:a.categoryKey,category:categories[a.categoryKey],places:a.places,organizer:a.organizer,age:a.age||'Dobna skupina nije određena',price:a.price,registration:a.registration,detail:a.detail,equipment:a.equipment,image:a.image||'',space:q.space,location:spaces[q.space],date:q.day.replaceAll('-',''),day:dayInfo(q.day).name+', '+formatDate(q.day),time:q.hour+':00 – '+(q.hour+(q.duration??1))+':00',start:q.hour+'0000',end:(q.hour+(q.duration??1))+'0000'};
 };
-root.MkcSchedule={events,days,spaces,hours,iso,availability,check,today,lastDay,validDate,shift,weekday,weekStart,monthStart,moveMonth,formatDate,monthLabel,isBookable,dayInfo,week,month,categories,sortedEvents,validateAnnouncement,makeEvent,initialBookings:()=>[{day:'2027-02-16',space:'workshop',start:17,end:18}]};
+root.MkcSchedule={events,days,spaces,hours,iso,availability,check,validDuration,past,expire,imageLimits,imageFormat,today,lastDay,validDate,shift,weekday,weekStart,monthStart,moveMonth,formatDate,monthLabel,isBookable,dayInfo,week,month,categories,sortedEvents,validateAnnouncement,makeEvent,initialBookings:()=>[{day:'2027-02-16',space:'workshop',start:17,end:18}]};
 })(typeof globalThis!=='undefined'?globalThis:this);

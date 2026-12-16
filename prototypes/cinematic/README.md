@@ -1,4 +1,4 @@
-# MKCZ — Stara škola. Novi ritam. · razvojni koncept 0.5.1
+# MKCZ — Stara škola. Novi ritam. · razvojni koncept 0.5.2
 16. prosinca 2026. · Veter j.d.o.o.
 
 ## Pokretanje
@@ -7,7 +7,7 @@ Za samostalni HTML bez dodatnih datoteka iz korijena repozitorija pokreni:
 ```sh
 python prototypes/cinematic/tools/package.py
 ```
-Otvori `artifacts/MKCZ_Cinematic_0.5.1.html`. Nema instalacije ili mrežnog slanja obrazaca.
+Otvori `artifacts/MKCZ_Cinematic_0.5.2.html`. Nema instalacije ili mrežnog slanja obrazaca.
 
 ## Kreativni postupak
 Veter Smjer: između filmske fotografije, svijetlog zajedničkog prostora i kulturnog plakata direktor je odabrao filmski smjer. Prvi kadar koristi stvarno pročelje i snažnu tipografiju, s jasnim putem prema programu. Druga dva smjera nisu implementirana. Radni tipografski znak MKCZ nije odobren gradski identitet.
@@ -50,3 +50,10 @@ Kalendar ima pregled tjedna i mjeseca, prethodno/sljedeće razdoblje, povratak n
 Rezervaciju završava vidljiv gumb „Rezerviraj termin” uz sažetak. Zatvorena aktivnost nema javnu najavu. Javna traži naslov, vrstu, oglednog organizatora/kontakt, opis, broj sudionika, te podatke o naplati i prijavama. Dodatno dobna skupina, detaljan opis, oprema i opcionalni plakat. Lokalni JPG/PNG/WebP do 5 MB dekodira se i ponovno kodira u JPEG do 1200 px, s lokalnim pregledom ili zadanim vizualom. Ništa se ne šalje niti trajno sprema. Koristiti izmišljene podatke i testne vizuale.
 
 Potvrđena rezervacija zauzima prostor; javna najava ostaje na čekanju do zasebne simulacije odobrenja. Za modele 1 i 2 javni zahtjev čeka simulaciju odobrenja; prije objave ponovno se provjerava zauzetost. Tek tada se dodaju podaci u zajednički ogledni kalendar. Kontakt organizatora se ne prenosi u javnu najavu. Nema stvarnog uredničkog sustava, naknadnog uređivanja objava, pohrane, naplate ni stvarnih korisničkih računa. Osvježavanje vraća početno stanje.
+
+## 0.5.2 — višesatni termini, optimizacija vizuala i istek
+Ogledni termini imaju trajanje 1–4 sata, pri čemu se provjerava cijeli raspon unutar ponuđenih 16–20 h. Preklapanje s bilo kojim dijelom rezervacije ili javnog programa blokira cijeli raspon. Sažetak i objavljena aktivnost prikazuju stvarno ogledno trajanje.
+
+Lokalno se prihvaća JPG, PNG ili WebP do 25 MiB, uz provjeru formata po zaglavlju i dekodiranje do 80 megapiksela. Vizual se ponovno kodira u JPEG, počevši od najdulje stranice 1600 px i kvalitete .88; ako je potrebno, smanjuju se kvaliteta i dimenzije do cilja najviše 400 KiB. Ako cilj ne može biti dostignut, datoteka se odbija. Informacija o stvarnoj veličini izlaza vidljiva je u obrascu. Zadržava se samo optimizirani primjerak u memoriji, uz zamjenu i uklanjanje. Odobrene najave s plakatima pojavljuju se u kalendaru i aktualnom/nadolazećem programu. Uređivanje najave čuva termin; odobrenje izmjena je zasebna ogledna radnja.
+
+Simulirani sat počinje 15.2.2027. i napreduje kako vrijeme prolazi. Provjera svakih 30 sekundi uklanja istekle ogledne termine, javne najave, prijave i njihove vizuale iz memorije i prikaza. U kalendaru „Simuliraj istek termina” omogućuje jednokratno pomicanje oglednog sata do 21 h odabranog dana radi demonstracije. Osvježavanje vraća početni ogled. Stvarni sustav još nema poslužiteljsko spremište, automatiziranu obradu, periodičan posao brisanja medija ni sigurnu evidenciju. Za produkciju zasebno definirati rokove čuvanja rezervacijske evidencije i fizičko brisanje vizuala s poslužitelja.

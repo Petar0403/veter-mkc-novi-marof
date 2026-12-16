@@ -1110,3 +1110,19 @@ body{background:var(--paper)}
 #booking-result{scroll-margin-bottom:110px}
 #booking-result .button{margin-top:12px;white-space:normal;line-height:1.35}
 @media(max-width:540px){#announcement-fields{padding:10px}.booking-actions .button{flex-basis:100%}.calendar-month .calendar-day strong{font-size:.95rem}}
+
+/* 0.5.2 — optimizirani plakati, najave i višesatni termini. */
+.visual-actions{display:flex;justify-content:flex-end}
+.visual-actions button{min-height:44px}
+.announcement-preview .announcement-art{max-height:300px;object-fit:contain}
+.calendar-list li>.announcement-art{width:min(100%,180px);max-height:142px;object-fit:contain;justify-self:start}
+.event-main>.announcement-art{max-width:180px;max-height:140px;margin:0 0 10px;object-fit:contain}
+#upcoming-program{margin:38px 0 12px;border-top:1px solid var(--line);padding-top:24px}
+#upcoming-program h3{font-size:clamp(1.3rem,3vw,2rem);line-height:1.2}
+#upcoming-program .upcoming-events{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:18px 0 0}
+#upcoming-program .upcoming-events li{display:grid;gap:6px;min-width:0;padding:16px;background:#f5d54716;border:1px solid var(--line);overflow-wrap:anywhere}
+#upcoming-program .upcoming-events .text-link{justify-self:start;min-height:44px}
+.expiry-demo{margin:24px 0 0;padding:12px;border:1px solid var(--line)}
+.expiry-demo .text-link{min-height:44px}
+.dialog-shell #announcement-edit-form{margin-top:20px}
+@media(max-width:540px){#upcoming-program .upcoming-events{grid-template-columns:1fr}.booking-actions .button{width:100%}.event-main>.announcement-art{max-width:100%}.dialog-shell .booking-actions p{font-size:.77rem}}
