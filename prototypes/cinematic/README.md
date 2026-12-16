@@ -1,4 +1,4 @@
-# MKCZ — Stara škola. Novi ritam. · razvojni koncept 0.4.1
+# MKCZ — Stara škola. Novi ritam. · razvojni koncept 0.4.2
 16. prosinca 2026. · Veter j.d.o.o.
 
 ## Pokretanje
@@ -7,7 +7,7 @@ Za samostalni HTML bez dodatnih datoteka iz korijena repozitorija pokreni:
 ```sh
 python prototypes/cinematic/tools/package.py
 ```
-Otvori `artifacts/MKCZ_Cinematic_0.4.1.html`. Nema instalacije ili mrežnog slanja obrazaca.
+Otvori `artifacts/MKCZ_Cinematic_0.4.2.html`. Nema instalacije ili mrežnog slanja obrazaca.
 
 ## Kreativni postupak
 Veter Smjer: između filmske fotografije, svijetlog zajedničkog prostora i kulturnog plakata direktor je odabrao filmski smjer. Prvi kadar koristi stvarno pročelje i snažnu tipografiju, s jasnim putem prema programu. Druga dva smjera nisu implementirana. Radni tipografski znak MKCZ nije odobren gradski identitet.
@@ -30,3 +30,6 @@ Prihvaćena filmska naslovnica ostaje neizmijenjena. Program dobiva urednički k
 
 ## 0.4.1 — korekcija prikaza programa
 Prema snimci direktora u visokom bočnom prikazu, naslijeđeni CSS za omjer stranica sužavao je filtere i strelice događanja neovisno o širini. Filteri se sada dimenzioniraju prema sadržaju i prelamaju umjesto rezanja teksta; na malom zaslonu koriste dvije kolone. Akcije događanja imaju puni kvadratni cilj od 44 × 44 px, tekst ne stisne strelicu, a hover više ne zakreće strelicu. Nije mijenjan sadržaj, naslovnica ni funkcionalna logika.
+
+## 0.4.2 — stabilan fotografski kadar
+Na cijelom zaslonu fotografija i naslov djelovali su preveliko, a pomak je otkrivao rub fotografije. Foto okvir je nepomičan i izričito odrezuje sloj kamere; fotografija i žuti obris ostaju zajedno, uključujući pomak mišem. Na širokom zaslonu okvir je ograničen širinom i visinom prikaza uz izvorni omjer 3:2 i meke rubne prijelaze. Povećanje kamere je 1–4,5 %, umjesto 1,5–8,5 % uz dodatno naslijeđeno povećanje; naslov na širokom zaslonu približno 20 % manji. Na malim zaslonima ostaje odvojen prikaz teksta i slike. Sadržaj i postupci rezervacija nepromijenjeni. Lokalno osvježavanje: GitHub Desktop, grana cinematic-0.3.0, Fetch/Pull origin, u Chromeu Ctrl+F5.

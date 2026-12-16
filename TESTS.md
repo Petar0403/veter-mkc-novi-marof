@@ -39,3 +39,8 @@ Stablo privatnog prijenosa a20e1d0 odgovara lokalnoj verziji 3001f23. Stablo jav
 - Na korisničkoj snimci dokazani odrezani tekst filtra i deformacija akcije; CSS ciljano ispravljen. Statički potvrđeni puna prirodna širina filtra, prelamanje, dvije kolone na malim zaslonima, kvadratne strelice bez flex sužavanja i fiksnog zakreta.
 - Ponovljeno 16/16 logičkih scenarija, sintaksa testnih skripti i samostalni paket (12 unutarnjih poveznica; 6 lokalnih resursa). Pravila nepromijenjena.
 - Visual.cjs uključuje visoke prikaze 960 × 1280 i 1024 × 1366 te stvarne granice teksta filtra i dimenzije strelica. Testiranje preglednikom neizvršeno; konačna potvrda u korisničkom prikazu preostaje.
+
+## 0.4.2 — kompozicija naslovnice · 16.12.2026.
+- Ponovljeno 16/16 logičkih scenarija, sintaksa demo.js i pregledničkih skripti, paket (12 unutarnjih poveznica i 6 lokalnih resursa).
+- CSS: nepomični okvir s overflow:hidden i contain:paint, uklonjeno dodatno scale povećanje okvira; foto i SVG i dalje na zajedničkom sloju. Pomak mišem prenesen na unutarnji sloj; zadržane pauza i postavka smanjenog kretanja. Pripremljena provjera nepromijenjenih granica okvira tijekom ciklusa kamere i pomaka mišem, povećanja do 1.045 i 2560 × 1440 prikaza.
+- Izvršni Chromium i u ovoj sesiji nedostupan (skripta /usr/bin/chromium ne nalazi /usr/lib/chromium/chromium), pa preglednički regresijski testovi nisu izvršeni. Potrebna potvrda stvarnog kadra i animacije u direktorovu lokalnom Chromeu.

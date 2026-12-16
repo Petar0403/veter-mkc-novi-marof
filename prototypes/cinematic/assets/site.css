@@ -646,8 +646,8 @@ body:has(.night) .site-header {background:linear-gradient(180deg,#121310f5,#1213
 
  @keyframes cinema-reveal {from{opacity:.52} to{opacity:1}}
  @keyframes cinema-camera {
-  from{transform:scale(1.015) translate3d(0,0,0)}
-  to{transform:scale(1.085) translate3d(-.9%,-.45%,0)}
+  from{transform:scale(1.01) translate3d(0,0,0)}
+  to{transform:scale(1.045) translate3d(-.35%,-.2%,0)}
  }
  @keyframes cinema-light {
   from{opacity:.14}
@@ -975,4 +975,29 @@ body{background:var(--paper)}
 }
 @media(max-width:375px){
  .program .event-list .event-row{grid-template-columns:48px minmax(0,1fr) 44px;}
+}
+
+/* 0.4.2 — nepomični okvir: kamera i žuti obris pomiču se samo unutar njega.
+   Omjer 3:2 na širokom zaslonu čuva veći dio izvornog kadra bez dodatnog rezanja. */
+@media screen {
+ .film {scale:1;translate:none;overflow:hidden;contain:paint;isolation:isolate;transition:none;}
+ .film-frame {transition:translate .35s ease-out;}
+ .film:after {pointer-events:none;}
+ .night h1 {font-size:clamp(3.2rem,5.75vw,7.2rem);}
+}
+@media screen and (min-width:901px) and (aspect-ratio > 9/10) {
+ .film {inset:48% 1.5% auto auto;width:min(72%,1220px,118svh);height:auto;aspect-ratio:3/2;transform:translateY(-50%);}
+ .film:after {
+  background:linear-gradient(90deg,#121310 0%,#121310db 8%,#12131045 27%,transparent 46%,transparent 86%,#121310 100%),
+   linear-gradient(180deg,#121310 0%,#12131000 15%,transparent 75%,#121310 100%);
+ }
+}
+@media screen and (max-width:900px),screen and (max-aspect-ratio:9/10) {
+ .night h1 {font-size:clamp(2.85rem,10vw,6rem);}
+}
+@media screen and (max-width:375px) {
+ .night h1 {font-size:clamp(2.6rem,11.8vw,3.35rem);}
+}
+@media(prefers-reduced-motion:reduce) {
+ .film-frame {translate:none!important;transition:none!important;}
 }

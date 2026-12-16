@@ -5,7 +5,7 @@ const {pathToFileURL}=require('node:url'),path=require('node:path'),fs=require('
  const browser=await chromium.launch({...(process.env.CHROMIUM?{executablePath:process.env.CHROMIUM}:{channel:'chrome'}),headless:true});
  const dir='artifacts/cinematic-qa';fs.mkdirSync(dir,{recursive:true});
  try {
-  for(const [width,height] of [[320,844],[360,844],[390,844],[768,900],[960,1280],[1024,1366],[1024,900],[1440,900],[1920,1080]]){
+  for(const [width,height] of [[320,844],[360,844],[390,844],[768,900],[960,1280],[1024,1366],[1024,900],[1440,900],[1920,1080],[2560,1440]]){
    const page=await browser.newPage({viewport:{width,height},reducedMotion:'reduce'});
    const errors=[];page.on('pageerror',e=>errors.push(e.message));
    await page.route(/^https?:/,r=>{errors.push(r.request().url());return r.abort()});
@@ -58,11 +58,24 @@ const {pathToFileURL}=require('node:url'),path=require('node:path'),fs=require('
    assert.equal(await motion.evaluate(e=>getComputedStyle(e).animationName),name);
    assert.equal(await motion.evaluate(e=>getComputedStyle(e).animationPlayState),'running');
   }
+  const clip=page.locator('.film');
+  const fixed=await clip.boundingBox();
+  assert.equal(await clip.evaluate(e=>getComputedStyle(e).overflow),'hidden');
+  assert.equal(await clip.evaluate(e=>getComputedStyle(e).scale),'1');
+  for(const time of [0,4500,9000,13500]){
+   await page.locator('.film-frame').evaluate((e,t)=>{const a=e.getAnimations().find(a=>a.animationName==='cinema-camera');a.currentTime=t;},time);
+   const box=await clip.boundingBox();
+   for(const axis of ['x','y','width','height'])assert.ok(Math.abs(box[axis]-fixed[axis])<1,'Foto okvir se pomaknuo');
+   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Animacija uzrokuje prelijevanje');
+   const scale=await page.locator('.film-frame').evaluate(e=>new DOMMatrix(getComputedStyle(e).transform).a);
+   assert.ok(scale>=1&&scale<=1.046,'Preveliko povećanje');
+  }
   await page.mouse.move(350,350);
-  assert.notEqual(await page.locator('.film').evaluate(e=>e.style.translate),'');
+  assert.notEqual(await page.locator('.film-frame').evaluate(e=>e.style.translate),'');
+  assert.deepEqual(await clip.boundingBox(),fixed);
   await page.locator('.motion').click();
   assert.equal(await page.locator('.motion').getAttribute('aria-pressed'),'true');
-  assert.equal(await page.locator('.film').evaluate(e=>e.style.translate),'');
+  assert.equal(await page.locator('.film-frame').evaluate(e=>e.style.translate),'');
   for(const selector of ['.film-frame','.film-light','.outline-draw'])assert.equal(await page.locator(selector).evaluate(e=>getComputedStyle(e).animationPlayState),'paused');
   await page.locator('.motion').click();
   assert.equal(await page.locator('.motion').getAttribute('aria-pressed'),'false');

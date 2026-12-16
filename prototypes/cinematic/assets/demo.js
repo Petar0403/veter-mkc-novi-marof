@@ -37,7 +37,7 @@ if(reel){
   b.addEventListener('click',()=>choose(id)); controls.append(b);
  });
  choose(keys[0]);
- const motion=$('.motion'),sky=$('.night-sky'),film=$('.film');
+ const motion=$('.motion'),sky=$('.night-sky'),frame=$('.film-frame');
  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
  const frozen=()=>reduced.matches||document.body.classList.contains('still');
  function still(on){
@@ -46,7 +46,7 @@ if(reel){
   motion.setAttribute('aria-label',motion.title);
   motion.setAttribute('aria-pressed',String(on));
   motion.querySelector('.motion-symbol').textContent=on?'▶':'Ⅱ';
-  if(on)film.style.translate='';
+  if(on)frame.style.translate='';
  }
  motion.addEventListener('click',()=>still(!document.body.classList.contains('still')));
  reduced.addEventListener?.('change',()=>still(reduced.matches));
@@ -54,12 +54,12 @@ if(reel){
  // Diskretan pomak cijelog prizora čuva vezu obrisa i zgrade.
  const night=$('.night');
  night.addEventListener('pointermove',ev=>{
-   if(frozen()||ev.pointerType!=='mouse'||window.innerWidth<901)return;
+   if(frozen()||ev.pointerType!=='mouse'||window.innerWidth<901||window.matchMedia('(max-aspect-ratio:9/10)').matches)return;
    const box=sky.getBoundingClientRect();
    const left=(ev.clientX-box.left)/box.width-.5, up=(ev.clientY-box.top)/box.height-.5;
-   film.style.translate=(-left*22)+'px '+(-up*15)+'px';
+   frame.style.translate=(-left*12)+'px '+(-up*8)+'px';
  });
- night.addEventListener('pointerleave',()=>{film.style.translate=''});
+ night.addEventListener('pointerleave',()=>{frame.style.translate=''});
 }
 
 // Sadržaj ostaje vidljiv i bez JS-a; animacija je jednokratni dodatak pri ulasku u prikaz.
