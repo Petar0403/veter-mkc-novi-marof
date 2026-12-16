@@ -19,6 +19,10 @@ const {pathToFileURL}=require('node:url'),path=require('node:path'),fs=require('
    assert.equal(await page.locator('.film-frame').evaluate(e=>getComputedStyle(e).animationName),'none');
    assert.equal(await page.locator('.film-light').evaluate(e=>getComputedStyle(e).opacity),'0');
    assert.equal(await page.locator('.outline-draw').evaluate(e=>getComputedStyle(e).animationName),'none');
+   for(const selector of ['.program','.spaces','.studio','.youth','.about','.info']){
+    assert.ok(await page.locator(selector).evaluate(e=>e.scrollWidth<=e.clientWidth+1),width+' px: '+selector+' prelijeva');
+   }
+   assert.equal(await page.locator('.studio-wave').evaluate(e=>e.children.length),41);
    const geometry=await page.evaluate(()=>{
     const a=document.querySelector('.film-photo img').getBoundingClientRect();
     const b=document.querySelector('.film-outline').getBoundingClientRect();

@@ -29,7 +29,7 @@ for name in ['mark.svg','centar.webp','ulaz.webp']:
 assert not re.search(r'(?:src|href)="assets/',one)
 assert not re.search(r'(?:src|href)="(?:http|https)://[^"]+\.(?:js|css|webp|jpg)"',one)
 assert all(x not in scripts[1] for x in ['fetch(','XMLHttpRequest','localStorage','sessionStorage','document.cookie'])
-out=root.parents[1]/'artifacts/MKCZ_Cinematic_0.3.2.html'
+out=root.parents[1]/'artifacts/MKCZ_Cinematic_0.4.0.html'
 out.parent.mkdir(exist_ok=True)
 out.write_text(one,encoding='utf8')
 print(f'Struktura: {len(p.anchors)} unutarnjih poveznica; {len(set(p.assets))} resursa. Samostalni HTML: {out.stat().st_size} B.')

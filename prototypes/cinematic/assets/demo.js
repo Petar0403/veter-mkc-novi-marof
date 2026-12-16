@@ -62,6 +62,16 @@ if(reel){
  night.addEventListener('pointerleave',()=>{film.style.translate=''});
 }
 
+// Sadržaj ostaje vidljiv i bez JS-a; animacija je jednokratni dodatak pri ulasku u prikaz.
+if('IntersectionObserver' in window){
+ const sections=$$('.reveal-on-scroll');
+ const observer=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+   if(entry.isIntersecting){entry.target.classList.add('is-revealed');observer.unobserve(entry.target)}
+  })
+ },{threshold:.12});
+ sections.forEach(section=>observer.observe(section));
+}
 const joined=new Set(),bookings=[{day:'2027-02-16',space:'workshop',start:17,end:18}];
 let selectedHour=null,currentEvent=null,lastOpener=null;
 const dialog=$('#main-dialog'),content=$('#dialog-content');
@@ -91,7 +101,7 @@ function showEvent(id){const e=events[id];if(!e)return;currentEvent=id;show(top(
 function renderSlots(){const f=$('#booking-form');if(!f)return;const d=new FormData(f);const slotBox=$('#booking-slots');slotBox.replaceChildren();for(let hour of [16,17,18,19]){let busy=bookings.some(b=>b.day===d.get('day')&&b.space===d.get('space')&&hour<b.end&&hour+1>b.start);let b=document.createElement('button');b.type='button';b.className='slot';b.dataset.hour=hour;b.setAttribute('aria-pressed',String(selectedHour===hour));b.textContent=hour+':00 – '+(hour+1)+':00'+(busy?' · zauzeto':'');b.setAttribute('aria-label',b.textContent);slotBox.append(b)}}
 function result(id,text,error=false){const el=$(id);el.textContent=text;el.hidden=false;el.classList.toggle('error',error);el.scrollIntoView({block:'nearest'})}
 document.addEventListener('click',e=>{
- let op=e.target.closest('[data-open]');if(op){let k=op.dataset.open;if(views[k]){show(views[k]());if(k==='booking'){selectedHour=null;renderSlots()}}}
+ let op=e.target.closest('[data-open]');if(op){let k=op.dataset.open;if(views[k]){show(views[k]());if(k==='booking'){selectedHour=null;if(['workshop','meeting'].includes(op.dataset.bookSpace))$('#booking-space').value=op.dataset.bookSpace;renderSlots()}}}
  let ev=e.target.closest('[data-event]');if(ev)showEvent(ev.dataset.event);
  let slot=e.target.closest('[data-hour]');if(slot){selectedHour=Number(slot.dataset.hour);renderSlots();$('#booking-slots [aria-pressed=true]').focus({preventScroll:true});$('#booking-result').hidden=true}
  let save=e.target.closest('[data-save-event]');if(save){let id=save.dataset.saveEvent,ev=events[id],lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Veter//MKC ogled//HR','CALSCALE:GREGORIAN','BEGIN:VEVENT','UID:mkc-demo-'+id+'@veter.hr','DTSTAMP:20261211T120000Z','DTSTART:'+ev.date+'T'+ev.start,'DTEND:'+ev.date+'T'+ev.end,'SUMMARY:OGLEDNO - '+ev.name,'LOCATION:MKC Novi Marof - ogledni program','DESCRIPTION:Ogledni termin za prezentaciju. Vrijeme je lokalno u Novom Marofu. Ovo nije stvarno zakazano događanje.','END:VEVENT','END:VCALENDAR'];const url=URL.createObjectURL(new Blob([lines.join('\r\n')+'\r\n'],{type:'text/calendar;charset=utf-8'}));let a=document.createElement('a');a.href=url;a.download='mkc-ogled-'+id+'.ics';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)}

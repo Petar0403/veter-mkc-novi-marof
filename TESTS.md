@@ -29,3 +29,8 @@ Stablo privatnog prijenosa a20e1d0 odgovara lokalnoj verziji 3001f23. Stablo jav
 - Ponovljeno 16/16 logičkih scenarija. Pravila rezervacije ostaju identična. Sintaksa i struktura samostalnog paketa (11 poveznica i 6 lokalnih resursa) prolaze.
 - Obris je ručno označen prema stvarnom obrisu fotografije IMG_4646 u koordinatama 900 × 600, zatim postavljen u isti 3:2 sloj kao fotografija. Statički potvrđeni nova akcija s data-open="booking", CSS animacije, pauza, smanjeno kretanje i mobilna mreža.
 - Dopunjeni browser.cjs (otvaranje istog dijaloga s novog gumba prije postojećih testova) i visual.cjs (poravnanje oboda i foto sloja, stanja animacije). Sintaksa skripti prolazi. Neizvršeno: stvarna interakcija u pregledniku, mobilno prelamanje, vizualna preciznost obrisa i intenzitet animacije; lokalni Chromium i dalje nedostupan.
+
+## 0.4.0 — Usklađena početna stranica · 16.12.2026.
+- 16/16 logičkih scenarija prolazi; rules.js doslovno jednak 0.3.2, oba fotografska resursa neizmijenjena; HTML prije početka sekcije program identičan 0.3.2.
+- Node provjera sintakse demo.js, browser.cjs i visual.cjs prolazi; samostalni HTML provjerava 12 unutarnjih poveznica, 6 lokalnih resursa i izostanak mrežnog slanja i pohrane. Svi parovi HTML oznaka zatvoreni; statički potvrđeni odabir dva ogledna prostora, SVG obris ostaje, 41 stupić stiliziranog vala i jednokratni prijelazi uz pauzu/smanjeno kretanje.
+- Nadopunjeni preglednički testovi za odabir workshop/meeting i provjeru prelijevanja novih sekcija na 320–1920 px. Nisu izvršeni zbog nedostupnog izvršnog preglednika; fizički uređaji i vizualni Design Score također neprovjereni. Ne pripisivati statičkoj provjeri prolaz u pregledniku.

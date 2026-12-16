@@ -1,4 +1,4 @@
-# MKCZ — Stara škola. Novi ritam. · razvojni koncept 0.3.2
+# MKCZ — Stara škola. Novi ritam. · razvojni koncept 0.4.0
 16. prosinca 2026. · Veter j.d.o.o.
 
 ## Pokretanje
@@ -7,7 +7,7 @@ Za samostalni HTML bez dodatnih datoteka iz korijena repozitorija pokreni:
 ```sh
 python prototypes/cinematic/tools/package.py
 ```
-Otvori `artifacts/MKCZ_Cinematic_0.3.2.html`. Nema instalacije ili mrežnog slanja obrazaca.
+Otvori `artifacts/MKCZ_Cinematic_0.4.0.html`. Nema instalacije ili mrežnog slanja obrazaca.
 
 ## Kreativni postupak
 Veter Smjer: između filmske fotografije, svijetlog zajedničkog prostora i kulturnog plakata direktor je odabrao filmski smjer. Prvi kadar koristi stvarno pročelje i snažnu tipografiju, s jasnim putem prema programu. Druga dva smjera nisu implementirana. Radni tipografski znak MKCZ nije odobren gradski identitet.
@@ -24,3 +24,6 @@ Direktor je potvrdio vizualni smjer 0.3.0 i zatražio dinamičniju fotografiju. 
 
 ## 0.3.2 — Svjetlosni obris i rezervacija
 Prema zahtjevu direktora dodan je ručno označen vanjski rub zgrade iz fotografskog kadra IMG_4646 (900 × 600). Žuta linija iscrtava se i postupno nestaje u ciklusu od 12 s. Slika i linija dijele isti 3:2 koordinatni prostor, pomak i povećanje. U mirnom prikazu ostaje diskretan obris. Radnja „Rezerviraj prostor” smještena je među glavne radnje, otvara isti ogledni postupak kao postojeća navigacija; na malim zaslonima program i rezervacija stoje u dva stupca, ideja u sljedećem retku.
+
+## 0.4.0 — Usklađena početna stranica
+Prihvaćena filmska naslovnica ostaje neizmijenjena. Program dobiva urednički kalendarski prikaz s jačom hijerarhijom datuma, filterima i postojećim akcijama. Prostori dobivaju autentičan kadar ulaza te dva izravna odabira oglednog prostora; podaci i pravila rezervacije ostaju isti. Glazbeni studio u zasebnoj je tamnoj sekciji sa stiliziranim zvučnim valom i jasnom oznakom projekta u pripremi. Ideje mladih predstavljene su velikim tipografskim žutim kadrom s postojećim postupkom uključivanja. Informacije i česta pitanja čine mirniji završetak. Jednokratni prijelazi koriste IntersectionObserver samo kao vizualni dodatak; sadržaj je uvijek dostupan i bez JavaScripta. Smanjeno kretanje i postojeća pauza isključuju pokrete. Nove fotografije prostorija i događanja nisu izmišljane.
