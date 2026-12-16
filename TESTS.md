@@ -19,3 +19,8 @@ Stablo privatnog prijenosa a20e1d0 odgovara lokalnoj verziji 3001f23. Stablo jav
 - Testni preglednik nedostupan: /usr/bin/chromium pokazuje na nepostojeći /opt/codex/browsers/chromium. Povezani Chrome odbija lokalni file: URL. Nisu izvršeni stvarni interakcijski ni vizualni testovi novog koncepta. Pripremljene prilagođene skripte browser.cjs i visual.cjs za lokalno izvršenje bez ponovnog razvoja.
 - Iz korijena: `python prototypes/cinematic/tools/package.py`, zatim `node prototypes/cinematic/tools/browser.cjs` i `node prototypes/cinematic/tools/visual.cjs` uz postojeći Playwright/Chrome (ili varijablu CHROMIUM s putanjom do izvršne datoteke). Skripte će provjeriti ključne tokove, širine uključujući 320–1920 px, snimke računala/mobitela, smanjeno kretanje i zaustavljanje. Ne proglašavati prolaz prije stvarnog izvršenja.
 - Veter Design Score nije dodijeljen. Potrebni vizualni pregled i ciljana korekcija, fizički telefon, sveobuhvatna pristupačnost i izvedbena mjerenja. WordPress, produkcija, javni repozitorij i stvarni podaci izvan opsega.
+
+## 0.3.1 — animacija fotografije · 16.12.2026.
+- Ponovljeno 16/16 logičkih scenarija; pravila i obje fotografije identični prethodnoj verziji. Sintaksa demo.js i samostalni paket (11 sidara, 6 lokalnih resursa) prolaze.
+- Statički potvrđeni vremenski slijed kamere i svjetla, CSS ručna pauza, miran prikaz kod smanjenog kretanja. Dopunjena skripta visual.cjs za provjeru stvarnog stanja animacija (pokrenuto, pauzirano, smanjeno kretanje). Sintaksa skripte provjerena; nije izvršena u pregledniku.
+- Izvršni Chromium i dalje nedostupan. Vizualni dojam, ponašanje stvarnih animacija i mobilna provjera čekaju korisnički pregled; bez nove ocjene dizajna.

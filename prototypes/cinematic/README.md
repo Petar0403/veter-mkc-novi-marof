@@ -1,4 +1,4 @@
-# MKCZ — Stara škola. Novi ritam. · razvojni koncept 0.3.0
+# MKCZ — Stara škola. Novi ritam. · razvojni koncept 0.3.1
 16. prosinca 2026. · Veter j.d.o.o.
 
 ## Pokretanje
@@ -7,7 +7,7 @@ Za samostalni HTML bez dodatnih datoteka iz korijena repozitorija pokreni:
 ```sh
 python prototypes/cinematic/tools/package.py
 ```
-Otvori `artifacts/MKCZ_Cinematic_0.3.0.html`. Nema instalacije ili mrežnog slanja obrazaca.
+Otvori `artifacts/MKCZ_Cinematic_0.3.1.html`. Nema instalacije ili mrežnog slanja obrazaca.
 
 ## Kreativni postupak
 Veter Smjer: između filmske fotografije, svijetlog zajedničkog prostora i kulturnog plakata direktor je odabrao filmski smjer. Prvi kadar koristi stvarno pročelje i snažnu tipografiju, s jasnim putem prema programu. Druga dva smjera nisu implementirana. Radni tipografski znak MKCZ nije odobren gradski identitet.
@@ -18,3 +18,6 @@ Veter Kritika: pregled stvarnih desktop i mobilnih snimaka nije dovršen zbog ne
 Izolirana kopija funkcionalnog ogleda 0.2.0 radi očuvanja javnog prikaza i postojećeg WordPress generatora do odobrenja smjera. Pravila rezervacije ostala su doslovno jednaka; izmjene JS-a odnose se na pokret i izvore. Demonstracijski termini, prijave i ideje nisu stvarni.
 Fotografije u assets/centar.webp i assets/ulaz.webp mogu se zamijeniti novim optimiziranim autorskim fotografijama; nakon zamjene provjeriti omjer, položaj kadra, veličinu i čitljivost. Izvornici ostaju izvan repozitorija.
 Nema dodatnih ovisnosti, ne koristiti build.py iz korijena za ovaj koncept. WordPress tema nije izmijenjena.
+
+## 0.3.1 — Živi kadar
+Direktor je potvrdio vizualni smjer 0.3.0 i zatražio dinamičniju fotografiju. Dodan je spori filmski pomak objektiva (9 s u svakom smjeru) i kontrolirana promjena mekog toplog svjetla (7 s), bez treperenja ili izmišljanja arhitektonskih elemenata. Pokret reagira i na miš; ručna pauza zadržava trenutačni kadar. Smanjeno kretanje prikazuje mirnu fotografiju. Sve ostale funkcije i izgled ostaju jednaki.

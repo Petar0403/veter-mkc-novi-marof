@@ -16,6 +16,8 @@ const {pathToFileURL}=require('node:url'),path=require('node:path'),fs=require('
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),width+' px: vodoravno prelijevanje');
    assert.equal(await page.locator('h1').innerText(),'Stara škola.\nNovi ritam.');
    assert.equal(await page.locator('.motion').isVisible(),false);
+   assert.equal(await page.locator('.film-frame').evaluate(e=>getComputedStyle(e).animationName),'none');
+   assert.equal(await page.locator('.film-light').evaluate(e=>getComputedStyle(e).opacity),'0');
    assert.deepEqual(errors,[]);
    if([390,1440].includes(width)) {
     await page.screenshot({path:dir+'/hero-'+width+'.png'});
@@ -26,13 +28,20 @@ const {pathToFileURL}=require('node:url'),path=require('node:path'),fs=require('
   }
   const page=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:'no-preference'});
   await page.goto(pathToFileURL(path.resolve('prototypes/cinematic/index.html')).href);
+  for (const [selector, name] of [['.film-frame','cinema-camera'],['.film-light','cinema-light']]){
+   const motion=page.locator(selector);
+   assert.equal(await motion.evaluate(e=>getComputedStyle(e).animationName),name);
+   assert.equal(await motion.evaluate(e=>getComputedStyle(e).animationPlayState),'running');
+  }
   await page.mouse.move(350,350);
   assert.notEqual(await page.locator('.film').evaluate(e=>e.style.translate),'');
   await page.locator('.motion').click();
   assert.equal(await page.locator('.motion').getAttribute('aria-pressed'),'true');
   assert.equal(await page.locator('.film').evaluate(e=>e.style.translate),'');
+  for(const selector of ['.film-frame','.film-light'])assert.equal(await page.locator(selector).evaluate(e=>getComputedStyle(e).animationPlayState),'paused');
   await page.locator('.motion').click();
   assert.equal(await page.locator('.motion').getAttribute('aria-pressed'),'false');
+  for(const selector of ['.film-frame','.film-light'])assert.equal(await page.locator(selector).evaluate(e=>getComputedStyle(e).animationPlayState),'running');
   await page.locator('.sun-btn').focus();await page.keyboard.press('Enter');
   assert.ok(page.url().endsWith('#program'));await page.close();
   console.log('Pokret, zaustavljanje i tipkovnička aktivacija programa: provjereni.');

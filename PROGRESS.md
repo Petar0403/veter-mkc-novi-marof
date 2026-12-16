@@ -17,3 +17,10 @@
 - Sljedeći zadatak: direktor otvara samostalni HTML u Chromeu ili lokalni prototip u razvojnom repozitoriju. Pokrenuti pripremljene pregledničke testove i pregledati desktop/mobilne snimke. Kriteriji: bez prelijevanja i pogrešaka, potvrđeni ogledni tokovi, čitljiv naslov i dostupne radnje, bez pokreta kod smanjenog kretanja. Tek nakon prihvata koncepta integrirati u src/dist/WordPress te zamijeniti privremene fotografije novim RAW obradama. Javna objava zahtijeva zasebno odobrenje.
 
 - Razvojna grana: cinematic-0.3.0; polazni commit naveden iznad. Samostalni HTML predviđen za osobni pregled.
+
+## 16. prosinca 2026. · MKCZ Cinematic 0.3.1
+- Polazni commit 2619f49b45310d91400512b2408909500c190f09 na privatnoj grani cinematic-0.3.0. Direktor je pregledao 0.3.0 i potvrdio vizualni smjer, uz zahtjev za življom fotografijom.
+- 0.3.0 potrošnja prema direktoru: približno 65 % → 52 %, razlika 13 postotnih bodova. Zbog toga je ovaj zadatak ograničen samo na fotografiju i pokret, bez novih biblioteka, dodatnih agenata, fotografija ili novih pokušaja već blokiranog preglednika.
+- Izveden kontinuirani, spor filmski pomak kadra (9 s u smjeru, izmjenično), meko podizanje svjetla (7 s, izmjenično) i jači odziv na miš. Pauza animacija zadržava kadar; smanjeno kretanje ostaje mirno. Ostale sekcije i programska logika nisu mijenjane. 
+- 16/16 logičkih scenarija, sintaksa JS i struktura samostalnog paketa prolaze. Novi preglednički testovi pripremljeni, ali neizvršeni (Chromium nedostupan). Završna kvota nije izmjerena; početna 52 %.
+- Sljedeći korak: direktor preuzima MKCZ_Cinematic_0.3.1.html, pregledava animaciju barem 15 sekundi, pomicanje mišem i pauzu, te potvrđuje intenzitet. Nova fotografija i integracija u glavni izvor dolaze tek nakon prihvata.

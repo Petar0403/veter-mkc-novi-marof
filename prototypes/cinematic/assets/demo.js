@@ -57,7 +57,7 @@ if(reel){
    if(frozen()||ev.pointerType!=='mouse'||window.innerWidth<901)return;
    const box=sky.getBoundingClientRect();
    const left=(ev.clientX-box.left)/box.width-.5, up=(ev.clientY-box.top)/box.height-.5;
-   film.style.translate=(-left*13)+'px '+(-up*9)+'px';
+   film.style.translate=(-left*22)+'px '+(-up*15)+'px';
  });
  night.addEventListener('pointerleave',()=>{film.style.translate=''});
 }
