@@ -34,3 +34,8 @@ Stablo privatnog prijenosa a20e1d0 odgovara lokalnoj verziji 3001f23. Stablo jav
 - 16/16 logičkih scenarija prolazi; rules.js doslovno jednak 0.3.2, oba fotografska resursa neizmijenjena; HTML prije početka sekcije program identičan 0.3.2.
 - Node provjera sintakse demo.js, browser.cjs i visual.cjs prolazi; samostalni HTML provjerava 12 unutarnjih poveznica, 6 lokalnih resursa i izostanak mrežnog slanja i pohrane. Svi parovi HTML oznaka zatvoreni; statički potvrđeni odabir dva ogledna prostora, SVG obris ostaje, 41 stupić stiliziranog vala i jednokratni prijelazi uz pauzu/smanjeno kretanje.
 - Nadopunjeni preglednički testovi za odabir workshop/meeting i provjeru prelijevanja novih sekcija na 320–1920 px. Nisu izvršeni zbog nedostupnog izvršnog preglednika; fizički uređaji i vizualni Design Score također neprovjereni. Ne pripisivati statičkoj provjeri prolaz u pregledniku.
+
+## 0.4.1 — korekcija programskih filtera · 16.12.2026.
+- Na korisničkoj snimci dokazani odrezani tekst filtra i deformacija akcije; CSS ciljano ispravljen. Statički potvrđeni puna prirodna širina filtra, prelamanje, dvije kolone na malim zaslonima, kvadratne strelice bez flex sužavanja i fiksnog zakreta.
+- Ponovljeno 16/16 logičkih scenarija, sintaksa testnih skripti i samostalni paket (12 unutarnjih poveznica; 6 lokalnih resursa). Pravila nepromijenjena.
+- Visual.cjs uključuje visoke prikaze 960 × 1280 i 1024 × 1366 te stvarne granice teksta filtra i dimenzije strelica. Testiranje preglednikom neizvršeno; konačna potvrda u korisničkom prikazu preostaje.

@@ -939,3 +939,40 @@ body{background:var(--paper)}
  .studio-visual,.space-choices,.studio-button{display:none!important}
  .section-inner h2,.section-inner .section-top h2{font-size:26pt}
 }
+
+/* 0.4.1 — uski visoki pregled (primjerice bočni prikaz HTML-a).
+   Stara pravila proporcije zaslona ne smiju suziti filtere ili strelice. */
+.program .program-tools {flex-wrap:wrap;}
+.program .program-tools .filters {
+ flex:1 1 0;min-width:0;max-width:100%;width:auto;
+ display:flex;flex-flow:row wrap;gap:6px;overflow:visible;
+}
+.program .program-tools .filter {
+ flex:0 0 auto;min-width:max-content;max-width:100%;width:auto;
+ box-sizing:border-box;min-height:44px;padding:11px 15px;
+ line-height:1.3;white-space:nowrap;overflow:visible;text-align:center;
+}
+.program .program-tools .calendar-link {flex:0 0 auto;min-width:max-content;}
+.program .event-list .event-button{
+ display:flex;align-items:center;justify-content:flex-end;justify-self:end;
+ width:max-content;min-width:44px;min-height:44px;max-width:100%;gap:9px;overflow:visible;
+}
+.program .event-list .event-button>span:first-child{display:inline;white-space:nowrap;flex:0 0 auto;}
+.program .event-list .event-button>span:last-child{
+ width:44px;height:44px;min-width:44px;min-height:44px;flex:0 0 44px;
+ box-sizing:border-box;transform:none;
+}
+.program .event-list .event-row:hover .event-button>span:last-child,
+.program .event-list .event-row:focus-within .event-button>span:last-child{transform:none;}
+@media(max-width:900px){
+ .program .event-list .event-button{width:44px;max-width:44px;justify-content:center;gap:0;}
+ .program .event-list .event-button>span:first-child{display:none;}
+}
+@media(max-width:720px){
+ .program .program-tools .filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;flex:1 1 100%;width:100%;}
+ .program .program-tools .filter{width:100%;min-width:0;max-width:none;white-space:normal;line-height:1.35;padding:9px 10px;font-size:.81rem;}
+ .program .event-list .event-row{grid-template-columns:61px minmax(0,1fr) 44px;}
+}
+@media(max-width:375px){
+ .program .event-list .event-row{grid-template-columns:48px minmax(0,1fr) 44px;}
+}

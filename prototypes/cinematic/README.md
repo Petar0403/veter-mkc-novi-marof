@@ -1,4 +1,4 @@
-# MKCZ — Stara škola. Novi ritam. · razvojni koncept 0.4.0
+# MKCZ — Stara škola. Novi ritam. · razvojni koncept 0.4.1
 16. prosinca 2026. · Veter j.d.o.o.
 
 ## Pokretanje
@@ -7,7 +7,7 @@ Za samostalni HTML bez dodatnih datoteka iz korijena repozitorija pokreni:
 ```sh
 python prototypes/cinematic/tools/package.py
 ```
-Otvori `artifacts/MKCZ_Cinematic_0.4.0.html`. Nema instalacije ili mrežnog slanja obrazaca.
+Otvori `artifacts/MKCZ_Cinematic_0.4.1.html`. Nema instalacije ili mrežnog slanja obrazaca.
 
 ## Kreativni postupak
 Veter Smjer: između filmske fotografije, svijetlog zajedničkog prostora i kulturnog plakata direktor je odabrao filmski smjer. Prvi kadar koristi stvarno pročelje i snažnu tipografiju, s jasnim putem prema programu. Druga dva smjera nisu implementirana. Radni tipografski znak MKCZ nije odobren gradski identitet.
@@ -27,3 +27,6 @@ Prema zahtjevu direktora dodan je ručno označen vanjski rub zgrade iz fotograf
 
 ## 0.4.0 — Usklađena početna stranica
 Prihvaćena filmska naslovnica ostaje neizmijenjena. Program dobiva urednički kalendarski prikaz s jačom hijerarhijom datuma, filterima i postojećim akcijama. Prostori dobivaju autentičan kadar ulaza te dva izravna odabira oglednog prostora; podaci i pravila rezervacije ostaju isti. Glazbeni studio u zasebnoj je tamnoj sekciji sa stiliziranim zvučnim valom i jasnom oznakom projekta u pripremi. Ideje mladih predstavljene su velikim tipografskim žutim kadrom s postojećim postupkom uključivanja. Informacije i česta pitanja čine mirniji završetak. Jednokratni prijelazi koriste IntersectionObserver samo kao vizualni dodatak; sadržaj je uvijek dostupan i bez JavaScripta. Smanjeno kretanje i postojeća pauza isključuju pokrete. Nove fotografije prostorija i događanja nisu izmišljane.
+
+## 0.4.1 — korekcija prikaza programa
+Prema snimci direktora u visokom bočnom prikazu, naslijeđeni CSS za omjer stranica sužavao je filtere i strelice događanja neovisno o širini. Filteri se sada dimenzioniraju prema sadržaju i prelamaju umjesto rezanja teksta; na malom zaslonu koriste dvije kolone. Akcije događanja imaju puni kvadratni cilj od 44 × 44 px, tekst ne stisne strelicu, a hover više ne zakreće strelicu. Nije mijenjan sadržaj, naslovnica ni funkcionalna logika.

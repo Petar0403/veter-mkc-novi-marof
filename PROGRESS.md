@@ -37,3 +37,9 @@
 - Nema dodatnih ovisnosti, agenata, lažnih fotografija interijera ili stvarnih prijava. Pravila rezervacija identična; postojeći modal samo unaprijed odabire povučeni ogledni prostor. Src/dist/WordPress i javna stranica nisu mijenjani. Početna kvota 46 %, završna neizmjerena.
 - 16/16 testova pravila rezervacije, JavaScript sintaksa, uravnotežena HTML struktura, 12 unutarnjih poveznica i 6 lokalnih resursa prolaze. Pregledničke skripte nadopunjene, nisu izvršene jer lokalni Chromium i dalje nedostupan. Vizualni prikaz, stvarne interakcije, Design Score i pristupačnost čekaju pregled.
 - Sljedeći zadatak: korisnički pregled MKCZ_Cinematic_0.4.0.html na računalu i mobitelu, posebno program, izravni odabir prostora, studio, ideje i njihove prijelaze. Nakon odobrenja vizualnog smjera i novih fotografija slijedi tehnička integracija uz stvarnu provjeru.
+
+## 16. prosinca 2026. · MKCZ Cinematic 0.4.1
+- Polazni commit b3c4fbbb5a5e33dd680a1afd2f8b0169ed9a2915; direktor je dostavio snimku bočnog prikaza u kojem je tekst „Sve aktivnosti” odrezan, a rubovi strelica stisnuti. Naslijeđena pravila omjera visine i širine primjenjivala su mobilno flex sužavanje i fiksnu širinu gumba na širokom portretnom prikazu.
+- Ciljana ispravka CSS-a: filteri prirodne širine s prelamanjem, dvije kolone na uskim zaslonima, stabilni ciljevi 44 × 44 px uz događanja i bez naslijeđenog zakretanja strelice. Sadržaj, naslovnica i programski kod nepromijenjeni. Nema novih ovisnosti ili objave.
+- 16/16 testova pravila, sintaksa pripremljenih testnih skripti i struktura paketa prolaze. Dodatni testovi pripremljeni za visoke prikaze 960 × 1280 i 1024 × 1366, mjerljive granice teksta i strelica. Neizvršeni u pregledniku zbog poznate nedostupnosti izvršnog Chromiuma. Preostala kvota nije izmjerena.
+- Sljedeći zadatak: korisnički provjeriti MKCZ_Cinematic_0.4.1.html u istom bočnom prikazu i po potrebi prijaviti druge sitne nedostatke.

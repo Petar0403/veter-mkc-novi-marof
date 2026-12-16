@@ -5,8 +5,8 @@ const {pathToFileURL}=require('node:url'),path=require('node:path'),fs=require('
  const browser=await chromium.launch({...(process.env.CHROMIUM?{executablePath:process.env.CHROMIUM}:{channel:'chrome'}),headless:true});
  const dir='artifacts/cinematic-qa';fs.mkdirSync(dir,{recursive:true});
  try {
-  for(const width of [320,360,390,768,1024,1440,1920]){
-   const page=await browser.newPage({viewport:{width,height:width<768?844:900},reducedMotion:'reduce'});
+  for(const [width,height] of [[320,844],[360,844],[390,844],[768,900],[960,1280],[1024,1366],[1024,900],[1440,900],[1920,1080]]){
+   const page=await browser.newPage({viewport:{width,height},reducedMotion:'reduce'});
    const errors=[];page.on('pageerror',e=>errors.push(e.message));
    await page.route(/^https?:/,r=>{errors.push(r.request().url());return r.abort()});
    await page.goto(pathToFileURL(path.resolve('prototypes/cinematic/index.html')).href);
@@ -23,6 +23,20 @@ const {pathToFileURL}=require('node:url'),path=require('node:path'),fs=require('
     assert.ok(await page.locator(selector).evaluate(e=>e.scrollWidth<=e.clientWidth+1),width+' px: '+selector+' prelijeva');
    }
    assert.equal(await page.locator('.studio-wave').evaluate(e=>e.children.length),41);
+   const controls=await page.evaluate(()=>{
+    const filters=[...document.querySelectorAll('.program-tools .filter')].map(button=>{
+     const range=document.createRange();range.selectNodeContents(button);
+     const type=range.getBoundingClientRect(),box=button.getBoundingClientRect();
+     return type.left>=box.left-1&&type.right<=box.right+1&&type.top>=box.top-1&&type.bottom<=box.bottom+1&&button.scrollWidth<=button.clientWidth+1;
+    });
+    const arrows=[...document.querySelectorAll('.event-row:not([hidden]) .event-button>span:last-child')].map(arrow=>{
+     const box=arrow.getBoundingClientRect(),button=arrow.parentElement.getBoundingClientRect();
+     return Math.abs(box.width-44)<1&&Math.abs(box.height-44)<1&&box.right<=button.right+1&&box.left>=button.left-1;
+    });
+    return {filters,arrows};
+   });
+   assert.ok(controls.filters.every(Boolean),width+' × '+height+': odrezan tekst filtera');
+   assert.ok(controls.arrows.every(Boolean),width+' × '+height+': stisnuta strelica');
    const geometry=await page.evaluate(()=>{
     const a=document.querySelector('.film-photo img').getBoundingClientRect();
     const b=document.querySelector('.film-outline').getBoundingClientRect();
@@ -30,7 +44,7 @@ const {pathToFileURL}=require('node:url'),path=require('node:path'),fs=require('
    });
    assert.ok(geometry<1,width+' px: obris nije poravnat s fotografijom');
    assert.deepEqual(errors,[]);
-   if([390,1440].includes(width)) {
+   if([390,960,1440].includes(width)) {
     await page.screenshot({path:dir+'/hero-'+width+'.png'});
     await page.screenshot({path:dir+'/full-'+width+'.png',fullPage:true});
    }
