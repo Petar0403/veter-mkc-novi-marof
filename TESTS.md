@@ -24,3 +24,8 @@ Stablo privatnog prijenosa a20e1d0 odgovara lokalnoj verziji 3001f23. Stablo jav
 - Ponovljeno 16/16 logičkih scenarija; pravila i obje fotografije identični prethodnoj verziji. Sintaksa demo.js i samostalni paket (11 sidara, 6 lokalnih resursa) prolaze.
 - Statički potvrđeni vremenski slijed kamere i svjetla, CSS ručna pauza, miran prikaz kod smanjenog kretanja. Dopunjena skripta visual.cjs za provjeru stvarnog stanja animacija (pokrenuto, pauzirano, smanjeno kretanje). Sintaksa skripte provjerena; nije izvršena u pregledniku.
 - Izvršni Chromium i dalje nedostupan. Vizualni dojam, ponašanje stvarnih animacija i mobilna provjera čekaju korisnički pregled; bez nove ocjene dizajna.
+
+## 0.3.2 — svjetlosni obris i rezervacija · 16.12.2026.
+- Ponovljeno 16/16 logičkih scenarija. Pravila rezervacije ostaju identična. Sintaksa i struktura samostalnog paketa (11 poveznica i 6 lokalnih resursa) prolaze.
+- Obris je ručno označen prema stvarnom obrisu fotografije IMG_4646 u koordinatama 900 × 600, zatim postavljen u isti 3:2 sloj kao fotografija. Statički potvrđeni nova akcija s data-open="booking", CSS animacije, pauza, smanjeno kretanje i mobilna mreža.
+- Dopunjeni browser.cjs (otvaranje istog dijaloga s novog gumba prije postojećih testova) i visual.cjs (poravnanje oboda i foto sloja, stanja animacije). Sintaksa skripti prolazi. Neizvršeno: stvarna interakcija u pregledniku, mobilno prelamanje, vizualna preciznost obrisa i intenzitet animacije; lokalni Chromium i dalje nedostupan.

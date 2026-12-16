@@ -581,7 +581,16 @@ body:has(.night) .site-header {background:linear-gradient(180deg,#121310f5,#1213
  transition:translate .35s ease-out;
 }
 .film-frame {position:absolute;inset:0;isolation:isolate;overflow:hidden;transform-origin:53% 58%;}
-.film-frame>img {height:100%;width:100%;object-fit:cover;object-position:49% 53%;filter:saturate(.88) contrast(1.02);}
+/* Fotografija i nacrt krova u istom 3:2 koordinatnom prostoru kao slika.
+   Postotci sidrenja zadržavaju prethodni object-position na svim širinama. */
+.film-frame {container-type:size;--photo-x:49%;--photo-y:53%;}
+.film-photo {position:absolute;width:max(100%,150cqh);height:max(100%,66.6666667cqw);left:var(--photo-x);top:var(--photo-y);transform:translate(calc(-1 * var(--photo-x)),calc(-1 * var(--photo-y)));}
+.film-photo>img {display:block;height:100%;width:100%;object-fit:cover;filter:saturate(.88) contrast(1.02);}
+.film-outline {position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:1;color:var(--sun);}
+.film-outline path {stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;}
+.outline-rest {opacity:.13;}
+.outline-draw {stroke-dasharray:1;stroke-dashoffset:1;opacity:0;filter:drop-shadow(0 0 3px #ffd94ba8);}
+
 .film-light {position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;opacity:.16;
  background:radial-gradient(ellipse 32% 22% at 39% 65%,#f4cf885e 0%,#eac38f21 45%,transparent 100%),
  radial-gradient(ellipse 18% 28% at 46% 44%,#f4f0e229,transparent 100%);}
@@ -593,9 +602,13 @@ body:has(.night) .site-header {background:linear-gradient(180deg,#121310f5,#1213
 .night h1 {font:800 clamp(3.9rem,7.15vw,9rem)/.97 var(--display);letter-spacing:-.075em;margin:28px 0 0 -.05em;}
 .night h1 em {font-style:normal;width:auto;transform:none;margin:0;color:var(--sun);white-space:nowrap;}
 .night-intro {display:block;font-size:clamp(1.04rem,1.52vw,1.4rem);line-height:1.45;margin:25px 0 31px;letter-spacing:-.025em;color:#e3e1d7;}
-.night-actions {justify-content:flex-start;gap:clamp(18px,2.1vw,30px);margin:0;}
+.night-actions {justify-content:flex-start;gap:clamp(10px,1.3vw,20px);margin:0;flex-wrap:wrap;}
 .sun-btn {background:var(--sun);color:#161713;font-size:.93rem;padding:17px 22px;gap:30px;font-weight:700;min-height:54px}
 .sun-btn span {font-size:1.15rem;line-height:1}
+.hero-reserve {min-height:54px;padding:15px 19px;gap:13px;border:1px solid #f5d547ad;background:#121310c7;color:var(--sun);font-size:.93rem;font-weight:700;white-space:nowrap;transition:background .22s,color .22s,border-color .22s;}
+.hero-reserve span{font-size:1.05rem;line-height:1}
+.hero-reserve:hover,.hero-reserve:focus-visible {background:var(--sun);color:#161713;border-color:var(--sun);}
+
 .idea-btn {gap:12px;font-size:.93rem;font-weight:500;color:#fff;}
 .idea-btn span {font-size:1.3rem;}
 .cinema-caption {position:absolute;right:var(--pad);bottom:130px;display:flex;align-items:center;gap:12px;color:#fff;}
@@ -620,8 +633,17 @@ body:has(.night) .site-header {background:linear-gradient(180deg,#121310f5,#1213
    fotografski kadar se mijenja, tekst i navigacija ostaju nepomični. */
 @media(prefers-reduced-motion:no-preference) {
  .film-frame {animation:cinema-camera 9s ease-in-out infinite alternate;}
- .film-frame>img {animation:cinema-reveal 1.65s cubic-bezier(.16,1,.3,1) both;}
+ .film-photo>img {animation:cinema-reveal 1.65s cubic-bezier(.16,1,.3,1) both;}
  .film-light {animation:cinema-light 7s ease-in-out infinite alternate;}
+ .outline-draw {animation:cinema-outline 12s cubic-bezier(.42,0,.2,1) .65s infinite;}
+ @keyframes cinema-outline {
+  0%,8%{stroke-dashoffset:1;opacity:0}
+  12%{opacity:1}
+  52%{stroke-dashoffset:0;opacity:.97}
+  70%{stroke-dashoffset:0;opacity:.8}
+  94%,100%{stroke-dashoffset:0;opacity:0}
+ }
+
  @keyframes cinema-reveal {from{opacity:.52} to{opacity:1}}
  @keyframes cinema-camera {
   from{transform:scale(1.015) translate3d(0,0,0)}
@@ -634,10 +656,13 @@ body:has(.night) .site-header {background:linear-gradient(180deg,#121310f5,#1213
  /* Zadržava se trenutačni kadar pri ručnoj pauzi, umjesto skoka na početak. */
  .still .film-frame {animation:cinema-camera 9s ease-in-out infinite alternate!important;animation-play-state:paused!important;}
  .still .film-light {animation:cinema-light 7s ease-in-out infinite alternate!important;animation-play-state:paused!important;}
+ .still .outline-draw {animation:cinema-outline 12s cubic-bezier(.42,0,.2,1) .65s infinite!important;animation-play-state:paused!important;}
 }
 @media(prefers-reduced-motion:reduce) {
  .film-frame{transform:none;}
  .film-light{opacity:0;}
+ .outline-draw{animation:none;opacity:0;}
+ .outline-rest{opacity:.22;}
 }
 .program {padding-top:84px;padding-bottom:84px;}
 .program .section-top {align-items:end;}
@@ -671,12 +696,13 @@ body:has(.night) .site-header {background:linear-gradient(180deg,#121310f5,#1213
  .night h1 em {margin:0;}
  .night-intro {font-size:1.02rem;line-height:1.45;margin:16px 0 20px;max-width:34ch;}
  .desktop-break {display:none;}
- .night-actions {gap:14px;flex-wrap:wrap;}
+ .night-actions {gap:12px;flex-wrap:wrap;}
+ .hero-reserve {min-height:48px;padding:12px 15px;gap:9px;font-size:.87rem;}
  .sun-btn {padding:12px 15px;min-height:48px;gap:14px;font-size:.87rem;}
  .idea-btn {font-size:.87rem;gap:8px;}
  .night-sky {grid-area:picture;position:relative;inset:auto;z-index:auto;margin:18px calc(-1 * var(--pad)) 0;min-height:214px;aspect-ratio:3/1.82;isolation:isolate;}
  .film {position:absolute;inset:0;width:100%;height:100%;transform:none;}
- .film-frame>img {object-position:50% 56%;}
+ .film-frame {--photo-x:50%;--photo-y:56%;}
  .film:after {background:none;}
  .night-sky:after {background:linear-gradient(180deg,#121310 0%,#12131000 18%,transparent 76%,#121310 100%);}
  .cinema-caption {grid-area:caption;position:static;justify-content:space-between;margin:-5px 0 14px;z-index:1;}
@@ -718,4 +744,10 @@ body:has(.night) .site-header {background:linear-gradient(180deg,#121310f5,#1213
  .night h1 em {color:var(--ink);}
  .night-intro,.pretitle{color:var(--ink);}
  .cinema-caption {display:none;}
+}
+
+@media(max-width:540px) {
+ .night-actions {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 9px;width:100%;}
+ .night-actions .sun-btn,.night-actions .hero-reserve {justify-content:center;min-height:48px;font-size:clamp(.75rem,3.55vw,.87rem);padding:10px 8px;white-space:normal;line-height:1.23;gap:6px;text-align:center;}
+ .night-actions .idea-btn {grid-column:1/-1;min-height:44px;justify-self:start;}
 }

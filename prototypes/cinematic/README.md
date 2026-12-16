@@ -1,4 +1,4 @@
-# MKCZ — Stara škola. Novi ritam. · razvojni koncept 0.3.1
+# MKCZ — Stara škola. Novi ritam. · razvojni koncept 0.3.2
 16. prosinca 2026. · Veter j.d.o.o.
 
 ## Pokretanje
@@ -7,7 +7,7 @@ Za samostalni HTML bez dodatnih datoteka iz korijena repozitorija pokreni:
 ```sh
 python prototypes/cinematic/tools/package.py
 ```
-Otvori `artifacts/MKCZ_Cinematic_0.3.1.html`. Nema instalacije ili mrežnog slanja obrazaca.
+Otvori `artifacts/MKCZ_Cinematic_0.3.2.html`. Nema instalacije ili mrežnog slanja obrazaca.
 
 ## Kreativni postupak
 Veter Smjer: između filmske fotografije, svijetlog zajedničkog prostora i kulturnog plakata direktor je odabrao filmski smjer. Prvi kadar koristi stvarno pročelje i snažnu tipografiju, s jasnim putem prema programu. Druga dva smjera nisu implementirana. Radni tipografski znak MKCZ nije odobren gradski identitet.
@@ -21,3 +21,6 @@ Nema dodatnih ovisnosti, ne koristiti build.py iz korijena za ovaj koncept. Word
 
 ## 0.3.1 — Živi kadar
 Direktor je potvrdio vizualni smjer 0.3.0 i zatražio dinamičniju fotografiju. Dodan je spori filmski pomak objektiva (9 s u svakom smjeru) i kontrolirana promjena mekog toplog svjetla (7 s), bez treperenja ili izmišljanja arhitektonskih elemenata. Pokret reagira i na miš; ručna pauza zadržava trenutačni kadar. Smanjeno kretanje prikazuje mirnu fotografiju. Sve ostale funkcije i izgled ostaju jednaki.
+
+## 0.3.2 — Svjetlosni obris i rezervacija
+Prema zahtjevu direktora dodan je ručno označen vanjski rub zgrade iz fotografskog kadra IMG_4646 (900 × 600). Žuta linija iscrtava se i postupno nestaje u ciklusu od 12 s. Slika i linija dijele isti 3:2 koordinatni prostor, pomak i povećanje. U mirnom prikazu ostaje diskretan obris. Radnja „Rezerviraj prostor” smještena je među glavne radnje, otvara isti ogledni postupak kao postojeća navigacija; na malim zaslonima program i rezervacija stoje u dva stupca, ideja u sljedećem retku.

@@ -18,6 +18,13 @@ const {pathToFileURL}=require('node:url'),path=require('node:path'),fs=require('
    assert.equal(await page.locator('.motion').isVisible(),false);
    assert.equal(await page.locator('.film-frame').evaluate(e=>getComputedStyle(e).animationName),'none');
    assert.equal(await page.locator('.film-light').evaluate(e=>getComputedStyle(e).opacity),'0');
+   assert.equal(await page.locator('.outline-draw').evaluate(e=>getComputedStyle(e).animationName),'none');
+   const geometry=await page.evaluate(()=>{
+    const a=document.querySelector('.film-photo img').getBoundingClientRect();
+    const b=document.querySelector('.film-outline').getBoundingClientRect();
+    return Math.max(Math.abs(a.x-b.x),Math.abs(a.y-b.y),Math.abs(a.width-b.width),Math.abs(a.height-b.height));
+   });
+   assert.ok(geometry<1,width+' px: obris nije poravnat s fotografijom');
    assert.deepEqual(errors,[]);
    if([390,1440].includes(width)) {
     await page.screenshot({path:dir+'/hero-'+width+'.png'});
@@ -28,7 +35,7 @@ const {pathToFileURL}=require('node:url'),path=require('node:path'),fs=require('
   }
   const page=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:'no-preference'});
   await page.goto(pathToFileURL(path.resolve('prototypes/cinematic/index.html')).href);
-  for (const [selector, name] of [['.film-frame','cinema-camera'],['.film-light','cinema-light']]){
+  for (const [selector, name] of [['.film-frame','cinema-camera'],['.film-light','cinema-light'],['.outline-draw','cinema-outline']]){
    const motion=page.locator(selector);
    assert.equal(await motion.evaluate(e=>getComputedStyle(e).animationName),name);
    assert.equal(await motion.evaluate(e=>getComputedStyle(e).animationPlayState),'running');
@@ -38,10 +45,10 @@ const {pathToFileURL}=require('node:url'),path=require('node:path'),fs=require('
   await page.locator('.motion').click();
   assert.equal(await page.locator('.motion').getAttribute('aria-pressed'),'true');
   assert.equal(await page.locator('.film').evaluate(e=>e.style.translate),'');
-  for(const selector of ['.film-frame','.film-light'])assert.equal(await page.locator(selector).evaluate(e=>getComputedStyle(e).animationPlayState),'paused');
+  for(const selector of ['.film-frame','.film-light','.outline-draw'])assert.equal(await page.locator(selector).evaluate(e=>getComputedStyle(e).animationPlayState),'paused');
   await page.locator('.motion').click();
   assert.equal(await page.locator('.motion').getAttribute('aria-pressed'),'false');
-  for(const selector of ['.film-frame','.film-light'])assert.equal(await page.locator(selector).evaluate(e=>getComputedStyle(e).animationPlayState),'running');
+  for(const selector of ['.film-frame','.film-light','.outline-draw'])assert.equal(await page.locator(selector).evaluate(e=>getComputedStyle(e).animationPlayState),'running');
   await page.locator('.sun-btn').focus();await page.keyboard.press('Enter');
   assert.ok(page.url().endsWith('#program'));await page.close();
   console.log('Pokret, zaustavljanje i tipkovnička aktivacija programa: provjereni.');

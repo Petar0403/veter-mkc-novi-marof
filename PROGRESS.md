@@ -24,3 +24,9 @@
 - Izveden kontinuirani, spor filmski pomak kadra (9 s u smjeru, izmjenično), meko podizanje svjetla (7 s, izmjenično) i jači odziv na miš. Pauza animacija zadržava kadar; smanjeno kretanje ostaje mirno. Ostale sekcije i programska logika nisu mijenjane. 
 - 16/16 logičkih scenarija, sintaksa JS i struktura samostalnog paketa prolaze. Novi preglednički testovi pripremljeni, ali neizvršeni (Chromium nedostupan). Završna kvota nije izmjerena; početna 52 %.
 - Sljedeći korak: direktor preuzima MKCZ_Cinematic_0.3.1.html, pregledava animaciju barem 15 sekundi, pomicanje mišem i pauzu, te potvrđuje intenzitet. Nova fotografija i integracija u glavni izvor dolaze tek nakon prihvata.
+
+## 16. prosinca 2026. · MKCZ Cinematic 0.3.2
+- Polazni commit 705a3554008cd11817883ef4cb66dc7915f4ec7e na privatnoj grani cinematic-0.3.0. Direktor je potvrdio efekt dubine 0.3.1 i zatražio dodatno animiranje ruba zgrade te gumb rezervacije uz program i ideju.
+- Dovršeni: žuti svjetlosni obris ručno praćen po postojećem fotografskom kadru, animiran svakih 12 s; obris dijeli zajednički foto sloj, povećanje i pomak. Dodana radnja „Rezerviraj prostor” koja otvara nepromijenjen ogledni postupak, mobilna mreža s dva glavna gumba i idejom ispod. Ostale sekcije i fotografije nisu mijenjane.
+- 16/16 logičkih testova, identična pravila, statička struktura i sintaksa prolaze. Pregledničke skripte proširene, neizvršene zbog poznate blokade. Vizualni rezultat provjerava direktor. Početna/završna kvota ovog zadatka nije izmjerena; posljednji potvrđeni podatak 52 % nakon 0.3.0.
+- Sljedeći zadatak: pregledati MKCZ_Cinematic_0.3.2.html na računalu i mobitelu, potvrditi praćenje obrisa, intenzitet žute linije i rad gumba; nove autorske fotografije zahtijevat će ponovno trasiranje prema kadru. Produkcija i WordPress ostaju netaknuti.
