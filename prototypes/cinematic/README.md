@@ -1,4 +1,4 @@
-# MKCZ — Stara škola. Novi ritam. · razvojni koncept 0.5.0
+# MKCZ — Stara škola. Novi ritam. · razvojni koncept 0.5.1
 16. prosinca 2026. · Veter j.d.o.o.
 
 ## Pokretanje
@@ -7,7 +7,7 @@ Za samostalni HTML bez dodatnih datoteka iz korijena repozitorija pokreni:
 ```sh
 python prototypes/cinematic/tools/package.py
 ```
-Otvori `artifacts/MKCZ_Cinematic_0.5.0.html`. Nema instalacije ili mrežnog slanja obrazaca.
+Otvori `artifacts/MKCZ_Cinematic_0.5.1.html`. Nema instalacije ili mrežnog slanja obrazaca.
 
 ## Kreativni postupak
 Veter Smjer: između filmske fotografije, svijetlog zajedničkog prostora i kulturnog plakata direktor je odabrao filmski smjer. Prvi kadar koristi stvarno pročelje i snažnu tipografiju, s jasnim putem prema programu. Druga dva smjera nisu implementirana. Radni tipografski znak MKCZ nije odobren gradski identitet.
@@ -43,3 +43,10 @@ Tjedni ogled 15.–21. veljače 2027. ima dnevne filtere, detalje aktivnosti, pr
 Podaci su u assets/schedule.js, provjera se oslanja na postojeći rules.js. Detalji prikazuju vrijeme, mjesto, slobodna mjesta, oglednu prijavu/otkazivanje i preuzimanje termina. Izravni odabir iz kalendara unaprijed postavlja dan, prostor i sat, uz postojeća tri modela provjere. Samo potvrđeni ogledni termini mijenjaju kalendar u memoriji preglednika; zahtjevi na provjeru nisu stvarno poslani ili trajno pohranjeni. Nema korisničkih računa, baze podataka, obavijesti ni poslužiteljske kontrole istodobnosti.
 
 Iz korijena pokrenuti `node tools/test.js` i `node prototypes/cinematic/tools/schedule.test.cjs`. Lokalno otvoriti prototypes/cinematic/index.html (GitHub Desktop: Fetch/Pull origin). Uz postojeći Playwright i Chrome, preglednički test: `python prototypes/cinematic/tools/package.py`, potom `node prototypes/cinematic/tools/browser.cjs`. 
+
+## 0.5.1 — višemjesečni program i prijedlog najave
+Kalendar ima pregled tjedna i mjeseca, prethodno/sljedeće razdoblje, povratak na ogledni danas te kronološke nadolazeće najave. Kako postojeći ogledni program koristi veljaču 2027., demonstracijski datum je izričito označen 15. veljače 2027.; produkcijski prikaz koristit će stvarni datum. Dvije dodatne izmišljene najave demonstriraju buduće tjedne i mjesece. Ogledni termini ponuđeni su radnim danima do 14. svibnja 2027., 16–20 h; ne predstavljaju odobreni raspored centra.
+
+Rezervaciju završava vidljiv gumb „Rezerviraj termin” uz sažetak. Zatvorena aktivnost nema javnu najavu. Javna traži naslov, vrstu, oglednog organizatora/kontakt, opis, broj sudionika, te podatke o naplati i prijavama. Dodatno dobna skupina, detaljan opis, oprema i opcionalni plakat. Lokalni JPG/PNG/WebP do 5 MB dekodira se i ponovno kodira u JPEG do 1200 px, s lokalnim pregledom ili zadanim vizualom. Ništa se ne šalje niti trajno sprema. Koristiti izmišljene podatke i testne vizuale.
+
+Potvrđena rezervacija zauzima prostor; javna najava ostaje na čekanju do zasebne simulacije odobrenja. Za modele 1 i 2 javni zahtjev čeka simulaciju odobrenja; prije objave ponovno se provjerava zauzetost. Tek tada se dodaju podaci u zajednički ogledni kalendar. Kontakt organizatora se ne prenosi u javnu najavu. Nema stvarnog uredničkog sustava, naknadnog uređivanja objava, pohrane, naplate ni stvarnih korisničkih računa. Osvježavanje vraća početno stanje.

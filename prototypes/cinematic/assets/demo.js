@@ -30,7 +30,7 @@ $$('.event-row').forEach(row=>{
 // Istaknuti događaji dijele podatke s kalendarom i prijavama.
 const reel=$('.feature-reel');
 if(reel){
- const featured=$('.featured'), controls=$('.reel-controls'), keys=Object.keys(events);
+ const featured=$('.featured'), controls=$('.reel-controls'), keys=Object.keys(events).filter(id=>days.some(d=>d.key===schedule.iso(events[id])));
  function choose(id){
   const ev=events[id];
   featured.dataset.event=id;
@@ -90,7 +90,9 @@ if('IntersectionObserver' in window){
  }
 }
 const joined=new Set(),bookings=schedule.initialBookings();
-let calendarDay='all';
+let calendarDay='all',calendarMode='week',calendarAnchor=schedule.today,bookingImage='',imageLoading=false;
+const pending=new Map();let sequence=0;
+const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let selectedHour=null,currentEvent=null,lastOpener=null;
 const dialog=$('#main-dialog'),content=$('#dialog-content');
 const top=(k,t)=>'<p class="eyebrow">'+k+'</p><h2 id="dialog-title" tabindex="-1">'+t+'</h2>';
@@ -98,22 +100,62 @@ const demo='<p class="dialog-note">Ogledni postupak za prezentaciju. Ne šalje s
 const sourceUrl='https://varazdinska-zupanija.hr/vijesti/stara-skola-postala-novi-dom-mladih-novi-marof-otvorio-multifunkcionalni-centar-vrijedan-1-5-milijuna-eura.html';
 const timeLabel=h=>h+':00 – '+(h+1)+':00';
 const slotLabel={free:'Slobodno',busy:'Zauzeto',program:'Program',unavailable:'Nije dostupno'};
-const dayName=day=>days.find(d=>d.key===day)?.name||'';
+const dayName=day=>schedule.validDate(day)?schedule.dayInfo(day).name:'';
 function reservedTimes(){
- const list=bookings.filter(b=>calendarDay==='all'||b.day===calendarDay).slice().sort((a,b)=>a.day.localeCompare(b.day)||a.start-b.start);
- return '<h3>Rezervirani prostori u ogledu</h3>'+(list.length?'<ul class="reserved-list">'+list.map(b=>'<li>'+Number(b.day.slice(-2))+'. veljače · '+b.start+':00 – '+b.end+':00 · '+spaces[b.space]+'</li>').join('')+'</ul>':'<p class="calendar-empty">Nema oglednih rezervacija za taj dan.</p>');
+ const list=bookings.filter(b=>calendarDay==='all'?periodDays().some(d=>d.key===b.day):b.day===calendarDay).slice().sort((a,b)=>a.day.localeCompare(b.day)||a.start-b.start);
+ return '<h3>Rezervirani prostori u ogledu</h3>'+(list.length?'<ul class="reserved-list">'+list.map(b=>'<li>'+schedule.formatDate(b.day)+' · '+b.start+':00 – '+b.end+':00 · '+spaces[b.space]+'</li>').join('')+'</ul>':'<p class="calendar-empty">Nema oglednih rezervacija za taj dan.</p>');
 }
+const periodDays=()=>calendarMode==='month'?schedule.month(calendarAnchor):schedule.week(calendarAnchor);
+const eventList=(entries,cls='calendar-events')=>entries.length?'<ul class="calendar-list '+cls+'">'+entries.map(([id,e])=>'<li data-kind="'+esc(e.categoryKey)+'"><span class="calendar-event-time">'+esc(e.time)+' · '+esc(e.location)+'</span><strong>'+esc(e.name)+'</strong><span>'+esc(e.day)+' · '+esc(e.category)+'</span><button class="text-link" type="button" data-event="'+esc(id)+'">Pogledaj aktivnost ↗</button></li>').join('')+'</ul>':'<p class="calendar-empty">Nema najavljenih oglednih aktivnosti.</p>';
 function calendarView(){
- const active=days.find(d=>d.key===calendarDay);
- const visible=Object.entries(events).filter(([,e])=>!active||schedule.iso(e)===active.key);
- const chips='<button type="button" class="calendar-day calendar-all" data-calendar-day="all" aria-pressed="'+(!active)+'">Cijeli tjedan</button>'+days.map(d=>'<button type="button" class="calendar-day" data-calendar-day="'+d.key+'" aria-label="'+d.name+', '+d.number+'. veljače" aria-pressed="'+(d.key===calendarDay)+'"><span>'+d.short+'</span><strong>'+d.number+'</strong></button>').join('');
- const list=visible.length?'<ul class="calendar-list calendar-events">'+visible.map(([id,e])=>'<li><span class="calendar-event-time">'+e.time+' · '+e.location+'</span><strong>'+e.name+'</strong><span>'+e.day+' · '+e.category+'</span><button class="text-link" type="button" data-event="'+id+'">Pogledaj aktivnost ↗</button></li>').join('')+'</ul>':'<p class="calendar-empty">Nema najavljenih oglednih aktivnosti.</p>';
+ const period=periodDays(),active=calendarDay!=='all'&&schedule.validDate(calendarDay)?schedule.dayInfo(calendarDay):null;
+ const visible=schedule.sortedEvents().filter(([,e])=>active?schedule.iso(e)===active.key:period.some(d=>d.key===schedule.iso(e)));
+ const upcoming=schedule.sortedEvents().filter(([,e])=>schedule.iso(e)>period[period.length-1].key&&schedule.iso(e)>=schedule.today);
+ const chips='<button type="button" class="calendar-day calendar-all" data-calendar-day="all" aria-pressed="'+(!active)+'">'+(calendarMode==='month'?'Cijeli mjesec':'Cijeli tjedan')+'</button>'+(calendarMode==='month'?Array.from({length:schedule.weekday(period[0].key)},()=>'<span aria-hidden="true"></span>').join(''):'')+period.map(d=>{
+ const count=schedule.sortedEvents().filter(([,e])=>schedule.iso(e)===d.key).length;
+ return '<button type="button" class="calendar-day'+(d.key===schedule.today?' is-today':'')+'" data-calendar-day="'+d.key+'" aria-label="'+d.name+', '+schedule.formatDate(d.key)+', '+count+' aktivnosti" aria-pressed="'+(d.key===calendarDay)+'">'+(calendarMode==='week'?'<span>'+d.short+'</span>':'')+'<strong>'+d.number+'</strong><span class="calendar-count">'+(count?count+' •':'–')+'</span></button>';
+ }).join('');
+ const list=eventList(visible);
  const roomGrid=active&&active.bookable?'<h3>Dostupnost prostora</h3><div class="calendar-rooms">'+['workshop','meeting'].map(space=>'<div class="calendar-room"><strong>'+spaces[space]+'</strong><div class="calendar-slots">'+hours.map(hour=>{
  const state=schedule.availability(active.key,space,hour,bookings);
  const label=slotLabel[state]; const caption='<strong>'+timeLabel(hour)+'</strong><span>'+label+'</span>';
  return state==='free'?'<button type="button" class="calendar-slot is-free" data-open="booking" data-book-space="'+space+'" data-book-day="'+active.key+'" data-book-hour="'+hour+'" aria-label="Rezerviraj '+spaces[space]+', '+timeLabel(hour)+'">'+caption+'</button>':'<div class="calendar-slot is-busy">'+caption+'</div>';
- }).join('')+'</div></div>').join('')+'</div><p class="calendar-empty">Zauzeti termini uključuju rezervacije i javni program. Soba za probe još nije dostupna.</p>':active?'<p class="calendar-empty">Za vikend nisu ponuđeni termini u ovom ogledu.</p>':'<p class="calendar-empty">Odaberi dan za prikaz dostupnosti prostora i izravnu rezervaciju.</p>';
- return top('OGLEDNI KALENDAR','Tjedan u centru.')+'<p class="calendar-period">15. – 21. veljače 2027. · svi termini su primjeri.</p><div class="calendar-days" role="group" aria-label="Odaberi dan">'+chips+'</div><h3>'+(active?active.name+', '+active.number+'. veljače':'Program cijelog tjedna')+'</h3>'+list+roomGrid+reservedTimes();
+ }).join('')+'</div></div>').join('')+'</div><p class="calendar-empty">Zauzeti termini uključuju rezervacije i javni program. Soba za probe još nije dostupna.</p>':active?'<p class="calendar-empty">Za ovaj dan nisu ponuđeni termini u ogledu (radni dani od 15. veljače do 14. svibnja).</p>':'<p class="calendar-empty">Odaberi dan za prikaz dostupnosti prostora i izravnu rezervaciju.</p>';
+
+ const label=calendarMode==='month'?schedule.monthLabel(calendarAnchor):schedule.formatDate(period[0].key)+' – '+schedule.formatDate(period[6].key);
+ return top('OGLEDNI KALENDAR','Program centra.')+'<p class="calendar-period">Ogledni danas: '+schedule.formatDate(schedule.today)+' · događanja su primjeri.</p><div class="calendar-nav"><button type="button" data-calendar-move="-1" aria-label="Prethodno razdoblje">←</button><strong>'+esc(label)+'</strong><button type="button" data-calendar-move="1" aria-label="Sljedeće razdoblje">→</button></div><div class="calendar-switch" role="group" aria-label="Način prikaza"><button type="button" data-calendar-today>Danas</button><button type="button" data-calendar-mode="week" aria-pressed="'+(calendarMode==='week')+'">Tjedan</button><button type="button" data-calendar-mode="month" aria-pressed="'+(calendarMode==='month')+'">Mjesec</button></div><div class="calendar-days '+(calendarMode==='month'?'calendar-month':'')+'" role="group" aria-label="Odaberi dan">'+chips+'</div><h3>'+(active?active.name+', '+schedule.formatDate(active.key):'Program odabranog razdoblja')+'</h3>'+list+roomGrid+reservedTimes()+'<section class="calendar-upcoming"><h3>Nadolazeće najave</h3>'+eventList(upcoming,'upcoming-events')+'</section>'+(pending.size?'<section class="pending-announcements"><h3>Ogledne najave na odobrenju</h3>'+Array.from(pending,([id,entry])=>'<p>'+esc(entry.event.name)+' <button type="button" class="text-link" data-approve-announcement="'+id+'">Simuliraj odobrenje</button></p>').join('')+'<p id="approval-status" role="status"></p></section>':'');
+}
+const categoryOptions=()=>Object.entries(schedule.categories).map(([k,v])=>'<option value="'+k+'">'+v+'</option>').join('');
+const activityFields=()=>'<label class="field">Vidljivost aktivnosti<select name="visibility" id="booking-visibility"><option value="private">Zatvorena aktivnost</option><option value="public">Javna aktivnost – predloži najavu</option></select></label><fieldset id="announcement-fields" hidden disabled><legend>Podaci za javni program</legend><label class="field">Naziv aktivnosti<input name="name" required minlength="3" maxlength="100" placeholder="Npr. Radionica fotografije"></label><div class="form-grid"><label class="field">Vrsta aktivnosti<select name="categoryKey">'+categoryOptions()+'</select></label><label class="field">Broj sudionika<input type="number" name="places" min="1" max="100" value="10" required></label></div><div class="form-grid"><label class="field">Ogledni organizator<input name="organizer" value="Ogledna skupina" required maxlength="80"></label><label class="field">Ogledni kontakt<input name="contact" value="ogled@example.invalid" required maxlength="100"></label></div><label class="field">Kratki opis<textarea name="description" rows="3" required minlength="20" maxlength="1000"></textarea></label><label class="field">Detaljan opis (neobvezno)<textarea name="detail" rows="3" maxlength="2000"></textarea></label><div class="form-grid"><label class="field">Dobna skupina<input name="age" maxlength="80"></label><label class="field">Sudjelovanje<select name="price"><option value="free">Besplatno</option><option value="paid">Uz naplatu</option></select></label><label class="field">Prijave sudionika<select name="registration"><option value="yes">Potrebne</option><option value="no">Nisu potrebne</option></select></label><label class="field">Potrebna oprema<input name="equipment" maxlength="240"></label></div><label class="field">Vizual ili plakat (neobvezno)<input id="announcement-image" type="file" accept="image/jpeg,image/png,image/webp"><small>JPG, PNG ili WebP, do 5 MB. U ogledu koristi samo testni vizual.</small></label><p id="image-status" role="status"></p><div class="announcement-preview" id="announcement-preview" aria-label="Pregled najave"></div></fieldset>';
+function announcementData(f){
+ const d=new FormData(f),a=Object.fromEntries(d.entries());
+ return {...a,name:(a.name||'').trim(),description:(a.description||'').trim(),places:Number(a.places),image:bookingImage};
+}
+const visual=e=>e.image&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(e.image)?'<img class="announcement-art" src="'+e.image+'" alt="Ogledni vizual aktivnosti">':'<div class="announcement-default" aria-hidden="true">MKCZ<span>· Novi Marof</span></div>';
+function previewAnnouncement(){
+ const f=$('#booking-form'),box=$('#announcement-preview');if(!f||!box||f.elements.visibility.value!=='public')return;
+ const a=announcementData(f);box.innerHTML=visual(a)+'<div><small>PREGLED NAJAVE · OGLEDNO</small><h3>'+esc(a.name||'Naziv aktivnosti')+'</h3><p>'+esc(a.description||'Ovdje će se prikazati opis aktivnosti.')+'</p><p>'+esc(schedule.categories[a.categoryKey])+' · '+esc(a.price==='paid'?'Uz naplatu':'Besplatno')+'</p></div>';
+}
+async function loadAnnouncementImage(input){
+ bookingImage='';imageLoading=false;const file=input.files[0],status=$('#image-status');
+ if(!file){status.textContent='Koristi se zadani vizual.';previewAnnouncement();renderBookingSummary();return;}
+ if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>5*1024*1024){input.value='';status.textContent='Odaberi JPG, PNG ili WebP do 5 MB.';previewAnnouncement();renderBookingSummary();return;}
+ imageLoading=true;status.textContent='Pripremam lokalni pregled…';renderBookingSummary();
+ try{
+  const bitmap=await createImageBitmap(file);
+  if(!input.isConnected||input.files[0]!==file){bitmap.close();return;}
+  if(bitmap.width*bitmap.height>40000000){bitmap.close();throw Error('veličina');}
+  const ratio=Math.min(1,1200/Math.max(bitmap.width,bitmap.height)),canvas=document.createElement('canvas');
+  canvas.width=Math.max(1,Math.round(bitmap.width*ratio));canvas.height=Math.max(1,Math.round(bitmap.height*ratio));
+  const ctx=canvas.getContext('2d');ctx.fillStyle='#f4f3eb';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(bitmap,0,0,canvas.width,canvas.height);bitmap.close();
+  bookingImage=canvas.toDataURL('image/jpeg',.82);status.textContent='Vizual je spreman za ogledni pregled.';
+ }catch{if(input.isConnected&&input.files[0]===file){input.value='';bookingImage='';status.textContent='Vizual nije moguće obraditi. Odaberi drugu sliku.';}}
+ finally{if(input.isConnected&&(input.files[0]===file||!input.files.length)){imageLoading=false;previewAnnouncement();renderBookingSummary();}}
+}
+function renderBookingSummary(){
+ const f=$('#booking-form');if(!f)return;const d=new FormData(f),day=d.get('day'),space=d.get('space'),chosen=hours.includes(selectedHour);
+ $('#booking-summary').textContent=chosen&&schedule.validDate(day)?spaces[space]+' · '+schedule.formatDate(day)+' · '+timeLabel(selectedHour):'Odaberi prostor, datum i termin.';
+ $('#booking-submit').disabled=!chosen||!schedule.isBookable(day)||imageLoading;
 }
 const views={
  'about-demo':()=>top('PRIJEDLOG VETERA','Ovako bi centar mogao živjeti na webu.')+'<p>Ovo je ogledna početna stranica za razgovor s Gradom Novim Marofom. Izgled, fotografije, program i opis mogućnosti prikazuju smjer razvoja.</p><ul><li>Filtriraj ogledni program i otvori pojedinu aktivnost.</li><li>Isprobaj prijavu i spremi primjer termina u kalendar.</li><li>U prikazu „Rezerviraj prostor” promijeni model rezervacije i provjeri slobodan ili zauzet termin.</li><li>Opiši ideju bez unošenja osobnih podataka.</li></ul>'+demo+'<p>Ovo je zasebni statički prototip novog vizualnog smjera. Produkcijski sustav rezervacija, korisničkih računa, obavijesti i upravljanja sadržajem razvija se u sljedećoj fazi.</p>',
@@ -123,7 +165,7 @@ const views={
  privacy:()=>top('O OVOM OGLEDNOM PRIKAZU','Isprobaj bez osobnih podataka.')+'<p>Obrasci služe prezentaciji. Unosi ostaju samo u radnoj memoriji ove stranice, ne šalju se poslužitelju i nestaju osvježavanjem stranice. Nema korisničkih računa, kolačića aplikacije ni ugrađene analitike.</p><p>Za oglednu prijavu koristi se izmišljena oznaka sudionika. U opis ideje ne upisuj ime, broj telefona, adresu ili druge osobne podatke.</p><p>Fotografije su ugrađene u prikaz. Poveznica na kartu otvara Google Maps tek nakon klika. Infrastruktura pružatelja smještaja može voditi vlastite tehničke zapise.</p><p class="dialog-note">Pravila obrade podataka, odgovorne osobe, rokovi čuvanja i prava korisnika dogovaraju se za konačni WordPress sustav prije početka stvarnih prijava.</p>',
  sources:()=>top('FOTOGRAFIJE I IZVORI','Stvarni centar. Ogledni program.')+'<p>Obje noćne fotografije snimio je direktor Vetera, koji je potvrdio prava korištenja 16. prosinca 2026.</p><p><a href="'+sourceUrl+'" target="_blank" rel="noopener noreferrer">Otvori izvornu objavu Varaždinske županije o centru</a></p><p>Prikaz je prijedlog Vetera. Događanja, datumi, slobodna mjesta i rezervacije su ogledni. Fotografije su privremeni razvojni kadrovi; planirana je zamjena kvalitetnijim autorskim fotografijama.</p><p>MKCZ je radna oznaka centra. Tipografska oznaka i boje predstavljaju radni prijedlog vizualnog smjera.</p>',
  idea:()=>top('TVOJA IDEJA JE DOBAR POČETAK','Što želiš pokrenuti?')+'<p>Ne trebaš gotov projekt. Opiši što bi želio organizirati i kakva ti podrška treba.</p>'+demo+'<form id="idea-form"><label class="field">Naziv ideje<input name="title" minlength="3" maxlength="80" placeholder="Npr. filmski klub poslije škole" required autocomplete="off"></label><label class="field">Opiši ideju<textarea name="idea" minlength="20" maxlength="800" placeholder="Što bismo radili, za koga i što nam je potrebno?" required></textarea></label><p class="dialog-note">Za prezentaciju koristi izmišljenu ideju i izostavi osobne podatke.</p><button class="button button-dark" type="submit">Isprobaj slanje ideje</button><div class="form-result" id="idea-result" role="status" hidden></div></form>',
- booking:()=>top('MOJ PROSTOR · OGLEDNI PROFIL','Mjesto za tvoju aktivnost.')+'<p>Prikazan je profil prethodno odobrene skupine. Isprobaj kako bi izgledala rezervacija prostora po modelu 3.</p>'+demo+'<div class="booking-context"><span>Profil <strong>Ogledna skupina</strong></span><span>Početni scenarij <strong>odobren korisnik</strong></span></div><form id="booking-form"><div class="form-grid"><label class="field">Prostor<select name="space" id="booking-space"><option value="workshop">Radionički prostor · ogledno</option><option value="meeting">Prostor za sastanke · ogledno</option><option value="music">Soba za probe · u pripremi</option></select></label><label class="field">Datum<select name="day" id="booking-day">'+days.filter(d=>d.bookable).map(d=>'<option value="'+d.key+'"'+(d.number===16?' selected':'')+'>'+d.name+', '+d.number+'. veljače 2027.</option>').join('')+'</select></label></div><p><strong>Odaberi termin</strong> · trajanje jednog sata</p><p class="availability-note" id="availability-note" role="status"></p><div class="slot-grid" id="booking-slots"></div><details><summary>Promijeni ogledni scenarij</summary><label class="field">Model rezervacije<select name="model"><option value="3">3 · Samostalna rezervacija</option><option value="2">2 · Veter potvrđuje</option><option value="1">1 · Grad potvrđuje</option></select></label><label class="field">Status korisnika<select name="approved"><option value="yes">Prethodno odobren korisnik</option><option value="no">Novi korisnik čeka odobrenje</option></select></label><label class="field">Pristup prostoru<select name="available"><option value="yes">Domar ili zamjena su dostupni</option><option value="no">Pristup još nije osiguran</option></select></label></details><div class="form-result" id="booking-result" role="status" hidden></div><button class="button button-dark" type="submit" style="margin-top:20px">Provjeri ogledni termin</button> <button class="text-link" type="button" data-open="calendar" data-booking-calendar>Prikaži kalendar</button></form><p class="program-note">Namjene i nazivi prostorija ovdje su ogledni. Početak stvarnih rezervacija ovisi o potvrdi Grada.</p>'
+ booking:()=>top('MOJ PROSTOR · OGLEDNI PROFIL','Mjesto za tvoju aktivnost.')+'<p>Prikazan je profil prethodno odobrene skupine. Isprobaj kako bi izgledala rezervacija prostora po modelu 3.</p>'+demo+'<div class="booking-context"><span>Profil <strong>Ogledna skupina</strong></span><span>Početni scenarij <strong>odobren korisnik</strong></span></div><form id="booking-form"><div class="form-grid"><label class="field">Prostor<select name="space" id="booking-space"><option value="workshop">Radionički prostor · ogledno</option><option value="meeting">Prostor za sastanke · ogledno</option><option value="music">Soba za probe · u pripremi</option></select></label><label class="field">Datum<input type="date" name="day" id="booking-day" required min="'+schedule.today+'" max="'+schedule.lastDay+'" value="2027-02-16"></label></div><p><strong>Odaberi termin</strong> · trajanje jednog sata</p><p class="availability-note" id="availability-note" role="status"></p><div class="slot-grid" id="booking-slots"></div>'+activityFields()+'<details><summary>Promijeni ogledni scenarij</summary><label class="field">Model rezervacije<select name="model"><option value="3">3 · Samostalna rezervacija</option><option value="2">2 · Veter potvrđuje</option><option value="1">1 · Grad potvrđuje</option></select></label><label class="field">Status korisnika<select name="approved"><option value="yes">Prethodno odobren korisnik</option><option value="no">Novi korisnik čeka odobrenje</option></select></label><label class="field">Pristup prostoru<select name="available"><option value="yes">Domar ili zamjena su dostupni</option><option value="no">Pristup još nije osiguran</option></select></label></details><div class="form-result" id="booking-result" role="status" hidden></div><div class="booking-actions"><p id="booking-summary" role="status"></p><button class="button button-dark" id="booking-submit" type="submit">Rezerviraj termin</button><button class="text-link" type="button" data-open="calendar" data-booking-calendar>Prikaži kalendar</button></div></form><p class="program-note">Namjene i nazivi prostorija ovdje su ogledni. Početak stvarnih rezervacija ovisi o potvrdi Grada.</p>'
 };
 function show(html){content.innerHTML=html;if(!dialog.open){lastOpener=document.activeElement;dialog.showModal()}const title=$('#dialog-title');if(title)title.focus({preventScroll:true});dialog.scrollTop=0;document.body.style.overflow='hidden'}
 function close(){dialog.close()}
@@ -133,7 +175,8 @@ dialog.addEventListener('click',e=>{if(e.target===dialog){let r=dialog.getBoundi
 function showEvent(id){
  const e=events[id];if(!e)return;currentEvent=id;
  const mine=joined.has(id),free=e.places-(mine?1:0);
- show(top('OGLEDNA AKTIVNOST',e.name)+'<span class="tag tag-green">'+e.category+'</span><div class="event-detail-meta"><div><span>Datum i vrijeme</span><strong>'+e.day+'<br>'+e.time+'</strong></div><div><span>Mjesto</span><strong>'+e.location+' · ogledno</strong></div></div><p>'+e.description+'</p><p>'+e.age+'</p><div class="event-capacity"><span>Slobodna mjesta <strong>'+free+' / '+e.places+'</strong></span><progress max="'+e.places+'" value="'+free+'" aria-label="Slobodna mjesta"></progress>'+(mine?'<span class="event-joined">Ogledna prijava zabilježena</span>':'')+'</div>'+demo+'<form id="join-form"><label class="field">Sudionik u demonstraciji<select name="participant"><option>Ogledni sudionik A</option></select></label><div class="event-detail-actions"><button class="button button-dark" type="submit">'+(mine?'Otkaži oglednu prijavu':'Isprobaj prijavu')+'</button><button class="text-link" data-save-event="'+id+'" type="button">Spremi ogledni termin</button><button class="text-link" type="button" data-open="calendar" data-show-day="'+schedule.iso(e)+'">Natrag na kalendar</button></div><div class="form-result" id="join-result" role="status" hidden></div></form>');
+ show(top('OGLEDNA AKTIVNOST',esc(e.name))+(e.organizer?visual(e):'')+'<span class="tag tag-green">'+esc(e.category)+'</span><div class="event-detail-meta"><div><span>Datum i vrijeme</span><strong>'+esc(e.day)+'<br>'+esc(e.time)+'</strong></div><div><span>Mjesto</span><strong>'+esc(e.location)+' · ogledno</strong></div></div><p>'+esc(e.description)+'</p>'+(e.detail?'<p>'+esc(e.detail)+'</p>':'')+(e.organizer?'<p>Organizator: '+esc(e.organizer)+' · '+(e.price==='paid'?'Uz naplatu':'Besplatno')+'</p>':'')+'<p>'+esc(e.age)+'</p><div class="event-capacity"><span>Slobodna mjesta <strong>'+free+' / '+e.places+'</strong></span><progress max="'+e.places+'" value="'+free+'" aria-label="Slobodna mjesta"></progress>'+(mine?'<span class="event-joined">Ogledna prijava zabilježena</span>':'')+'</div>'+demo+'<form id="join-form"><label class="field">Sudionik u demonstraciji<select name="participant"><option>Ogledni sudionik A</option></select></label><div class="event-detail-actions"><button class="button button-dark" type="submit">'+(mine?'Otkaži oglednu prijavu':'Isprobaj prijavu')+'</button><button class="text-link" data-save-event="'+id+'" type="button">Spremi ogledni termin</button><button class="text-link" type="button" data-open="calendar" data-show-day="'+schedule.iso(e)+'">Natrag na kalendar</button></div><div class="form-result" id="join-result" role="status" hidden></div></form>');
+ if(e.registration==='no'){const form=$('#join-form');form.querySelector('.field').hidden=true;form.querySelector('[type=submit]').hidden=true;const note=document.createElement('p');note.textContent='Prijave nisu potrebne.';form.prepend(note);}
 }
 function renderSlots(){
  const f=$('#booking-form');if(!f)return;
@@ -148,31 +191,74 @@ function renderSlots(){
   if(state==='unavailable')b.disabled=true;
   slotBox.append(b);
  }
- $('#availability-note').textContent=space==='music'?'Soba za probe još se oprema. Rezervacija nije dostupna.':free+' od '+hours.length+' termina slobodno.';
+ $('#availability-note').textContent=space==='music'?'Soba za probe još se oprema. Rezervacija nije dostupna.':!schedule.isBookable(day)?'Za ovaj datum nema ponuđenih termina u ogledu.':free+' od '+hours.length+' termina slobodno.';
+ renderBookingSummary();
 }
 function result(id,text,error=false){const el=$(id);el.textContent=text;el.hidden=false;el.classList.toggle('error',error);el.scrollIntoView({block:'nearest'})}
 document.addEventListener('click',e=>{
+ const navButton=e.target.closest('[data-calendar-move],[data-calendar-mode],[data-calendar-today]');
+ if(navButton){
+  if(navButton.hasAttribute('data-calendar-today'))calendarAnchor=schedule.today;
+  else if(navButton.dataset.calendarMode)calendarMode=navButton.dataset.calendarMode;
+  else calendarAnchor=calendarMode==='month'?schedule.moveMonth(calendarAnchor,Number(navButton.dataset.calendarMove)):schedule.shift(calendarAnchor,7*Number(navButton.dataset.calendarMove));
+  calendarDay='all';show(calendarView());return;
+ }
+ const approval=e.target.closest('[data-approve-announcement]');
+ if(approval){const id=approval.dataset.approveAnnouncement,entry=pending.get(id);if(entry){
+  if(!entry.confirmed){const check=schedule.check({...entry.q,model:3,approved:true},bookings);
+   if(check.status!=='confirmed'){const status=$('#approval-status')||$('#booking-result');status.textContent=check.text+' Najava nije objavljena.';return;}
+   bookings.push({day:entry.q.day,space:entry.q.space,start:entry.q.hour,end:entry.q.hour+1});
+  }
+  events[id]=entry.event;pending.delete(id);calendarDay=schedule.iso(entry.event);calendarAnchor=calendarDay;calendarMode='week';show(calendarView());
+ }return;}
  const dayButton=e.target.closest('[data-calendar-day]');
  if(dayButton){calendarDay=dayButton.dataset.calendarDay;show(calendarView());$('[data-calendar-day="'+calendarDay+'"]').focus({preventScroll:true});return;}
  let op=e.target.closest('[data-open]');if(op){let k=op.dataset.open;if(views[k]){
-  if(k==='calendar')calendarDay=op.hasAttribute('data-booking-calendar')?$('#booking-day').value:(op.dataset.showDay||'all');
+  if(k==='calendar'){calendarDay=op.hasAttribute('data-booking-calendar')?$('#booking-day').value:(op.dataset.showDay||'all');calendarAnchor=schedule.validDate(calendarDay)?calendarDay:schedule.today;calendarMode='week';}
   show(views[k]());
   if(k==='booking'){
-   selectedHour=null;
+   selectedHour=null;bookingImage='';imageLoading=false;
    if(['workshop','meeting'].includes(op.dataset.bookSpace))$('#booking-space').value=op.dataset.bookSpace;
-   if(days.some(d=>d.bookable&&d.key===op.dataset.bookDay))$('#booking-day').value=op.dataset.bookDay;
+   if(schedule.isBookable(op.dataset.bookDay))$('#booking-day').value=op.dataset.bookDay;
    if(hours.includes(Number(op.dataset.bookHour)))selectedHour=Number(op.dataset.bookHour);
    renderSlots();
   }
  }}
  let ev=e.target.closest('[data-event]');if(ev)showEvent(ev.dataset.event);
  let slot=e.target.closest('[data-hour]');if(slot){selectedHour=Number(slot.dataset.hour);renderSlots();$('#booking-slots [aria-pressed=true]').focus({preventScroll:true});$('#booking-result').hidden=true}
- let save=e.target.closest('[data-save-event]');if(save){let id=save.dataset.saveEvent,ev=events[id],lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Veter//MKC ogled//HR','CALSCALE:GREGORIAN','BEGIN:VEVENT','UID:mkc-demo-'+id+'@veter.hr','DTSTAMP:20261211T120000Z','DTSTART:'+ev.date+'T'+ev.start,'DTEND:'+ev.date+'T'+ev.end,'SUMMARY:OGLEDNO - '+ev.name,'LOCATION:MKC Novi Marof - ogledni program','DESCRIPTION:Ogledni termin za prezentaciju. Vrijeme je lokalno u Novom Marofu. Ovo nije stvarno zakazano događanje.','END:VEVENT','END:VCALENDAR'];const url=URL.createObjectURL(new Blob([lines.join('\r\n')+'\r\n'],{type:'text/calendar;charset=utf-8'}));let a=document.createElement('a');a.href=url;a.download='mkc-ogled-'+id+'.ics';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)}
+ let save=e.target.closest('[data-save-event]');if(save){let id=save.dataset.saveEvent,ev=events[id],lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Veter//MKC ogled//HR','CALSCALE:GREGORIAN','BEGIN:VEVENT','UID:mkc-demo-'+id+'@veter.hr','DTSTAMP:20261211T120000Z','DTSTART:'+ev.date+'T'+ev.start,'DTEND:'+ev.date+'T'+ev.end,'SUMMARY:OGLEDNO - '+ev.name.replace(/[\r\n]+/g,' ').replace(/[,;\\]/g,c=>'\\'+c),'LOCATION:MKC Novi Marof - ogledni program','DESCRIPTION:Ogledni termin za prezentaciju. Vrijeme je lokalno u Novom Marofu. Ovo nije stvarno zakazano događanje.','END:VEVENT','END:VCALENDAR'];const url=URL.createObjectURL(new Blob([lines.join('\r\n')+'\r\n'],{type:'text/calendar;charset=utf-8'}));let a=document.createElement('a');a.href=url;a.download='mkc-ogled-'+id+'.ics';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)}
 });
-document.addEventListener('change',e=>{if(e.target.matches('#booking-form select'))$('#booking-result').hidden=true;if(e.target.matches('#booking-space,#booking-day')){selectedHour=null;renderSlots();$('#booking-result').hidden=true}});
+document.addEventListener('input',e=>{if(e.target.closest('#announcement-fields')&&e.target.type!=='file')previewAnnouncement();});
+document.addEventListener('change',e=>{
+ if(e.target.matches('#booking-visibility')){const fields=$('#announcement-fields'),publicEvent=e.target.value==='public';fields.hidden=!publicEvent;fields.disabled=!publicEvent;previewAnnouncement();renderBookingSummary();}
+ if(e.target.matches('#announcement-image'))loadAnnouncementImage(e.target);
+ if(e.target.matches('#booking-form select'))$('#booking-result').hidden=true;
+ if(e.target.matches('#booking-space,#booking-day')){selectedHour=null;renderSlots();$('#booking-result').hidden=true;}
+});
 document.addEventListener('submit',e=>{
  if(e.target.id==='idea-form'){e.preventDefault();if(!e.target.reportValidity())return;const d=new FormData(e.target);if(d.get('title').trim().length<3||d.get('idea').trim().length<20){result('#idea-result','Upiši naslov od barem tri znaka i opis od barem 20 znakova.',true);return}result('#idea-result','Ogledna ideja „'+d.get('title').trim()+'” unesena je u ovaj prikaz. Sljedeći korak u stvarnom sustavu bio bi odgovor koordinatora i dogovor s mentorom. Podaci nisu poslani ni spremljeni.')}
- if(e.target.id==='join-form'){e.preventDefault();const was=joined.has(currentEvent);if(was)joined.delete(currentEvent);else joined.add(currentEvent);showEvent(currentEvent);result('#join-result',was?'Ogledna prijava je otkazana i mjesto je ponovno slobodno.':'Ogledna prijava je zabilježena u ovom prikazu. Broj slobodnih mjesta smanjen je za jedan. Organizatoru nije poslana poruka.')}
- if(e.target.id==='booking-form'){e.preventDefault();const d=new FormData(e.target),q={model:Number(d.get('model')),approved:d.get('approved')==='yes',available:d.get('available')==='yes',space:d.get('space'),day:d.get('day'),hour:selectedHour,bookings};const res=schedule.check(q,bookings);if(res.status==='confirmed'){bookings.push({day:q.day,space:q.space,start:q.hour,end:q.hour+1});renderSlots()}result('#booking-result',res.text,['conflict','no-access','not-ready','invalid'].includes(res.status))}
+ if(e.target.id==='join-form'){e.preventDefault();if(events[currentEvent]?.registration==='no')return;const was=joined.has(currentEvent);if(was)joined.delete(currentEvent);else joined.add(currentEvent);showEvent(currentEvent);result('#join-result',was?'Ogledna prijava je otkazana i mjesto je ponovno slobodno.':'Ogledna prijava je zabilježena u ovom prikazu. Broj slobodnih mjesta smanjen je za jedan. Organizatoru nije poslana poruka.')}
+ if(e.target.id==='booking-form'){
+  e.preventDefault();const d=new FormData(e.target),q={model:Number(d.get('model')),approved:d.get('approved')==='yes',available:d.get('available')==='yes',space:d.get('space'),day:d.get('day'),hour:selectedHour};
+  const publicEvent=d.get('visibility')==='public',a=publicEvent?announcementData(e.target):null;
+  if(publicEvent&&(!schedule.validateAnnouncement(a)||imageLoading)){result('#booking-result','Ispuni podatke javne aktivnosti i pričekaj obradu vizuala.',true);return;}
+  const res=schedule.check(q,bookings);
+  if(res.status==='confirmed'){
+   const event=publicEvent?schedule.makeEvent(a,q):null;
+   if(publicEvent&&!event){result('#booking-result','Nije moguće oblikovati oglednu najavu.',true);return;}
+   bookings.push({day:q.day,space:q.space,start:q.hour,end:q.hour+1});renderSlots();
+   result('#booking-result',res.text+(publicEvent?' Javna najava čeka zasebno ogledno odobrenje.':''));
+   if(event){const id='ogled-'+(++sequence);pending.set(id,{event,q,confirmed:true});const b=document.createElement('button');b.type='button';b.className='button button-dark';b.dataset.approveAnnouncement=id;b.textContent='Simuliraj odobrenje i objavu najave';$('#booking-result').append(document.createElement('br'),b);}
+  }else {
+   const review=publicEvent&&['city-review','coordinator-review'].includes(res.status);
+   result('#booking-result',res.text+(review?' Najava još nije objavljena.':''),['conflict','no-access','not-ready','invalid'].includes(res.status));
+   if(review){const event=schedule.makeEvent(a,q);if(event){
+    const duplicate=[...pending.values()].some(entry=>!entry.confirmed&&entry.q.day===q.day&&entry.q.space===q.space&&entry.q.hour===q.hour);
+    if(!duplicate){const id='ogled-'+(++sequence);pending.set(id,{event,q,confirmed:false});const b=document.createElement('button');b.type='button';b.className='button button-dark';b.dataset.approveAnnouncement=id;b.textContent='Simuliraj odobrenje zahtjeva i najave';$('#booking-result').append(document.createElement('br'),b);}
+    else result('#booking-result','Ogledni zahtjev za ovaj termin već je na odobrenju.');
+   }}
+  }
+ }
+
 });
 })();

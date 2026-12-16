@@ -1073,3 +1073,40 @@ body{background:var(--paper)}
  .calendar-slots{grid-template-columns:repeat(2,minmax(0,1fr))}
  .event-detail-meta{grid-template-columns:1fr;gap:10px}
 }
+
+/* 0.5.1 — navigacija kroz najave i cjelovita ogledna rezervacija. */
+.calendar-nav{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;text-align:center;gap:8px;margin:12px 0}
+.calendar-nav strong{font-size:.87rem;line-height:1.35;overflow-wrap:anywhere}
+.calendar-nav button,.calendar-switch button{min-height:44px;background:transparent;border:1px solid var(--line);font-size:.85rem;font-weight:700}
+.calendar-nav button{font-size:1.25rem}
+.calendar-switch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.calendar-switch button[aria-pressed=true]{background:var(--ink);color:var(--sun)}
+.calendar-days.calendar-month{grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
+.calendar-month .calendar-day{min-height:44px;padding:4px 1px;gap:3px}
+.calendar-count{font-size:.68rem}
+.calendar-day.is-today:not([aria-pressed=true]){border-color:var(--ink);box-shadow:inset 0 -3px var(--sun)}
+.calendar-events li,.upcoming-events li{border-left:3px solid #b5b4aa;padding-left:12px}
+.calendar-list li[data-kind=kreativnost]{border-left-color:#e1b329}
+.calendar-list li[data-kind=znanje]{border-left-color:#4b8180}
+.calendar-list li[data-kind=koncert]{border-left-color:#a068ab}
+.calendar-list li[data-kind=ideje]{border-left-color:#bd7138}
+.calendar-list li[data-kind=druzenje]{border-left-color:#67876a}
+.calendar-upcoming,.pending-announcements{border-top:1px solid var(--line);margin-top:24px;padding-top:12px}
+#announcement-fields{min-width:0;margin:20px 0;padding:16px;border:1px solid var(--line)}
+#announcement-fields legend{font-weight:750;padding:0 6px}
+#announcement-fields input[type=file]{font-size:.82rem;padding:8px;max-width:100%}
+#announcement-fields small{font-size:.75rem;font-weight:400}
+.announcement-preview{margin:12px 0;background:#f5d54720;border:1px solid var(--line);overflow:hidden}
+.announcement-preview>div:last-child{padding:14px;overflow-wrap:anywhere}
+.announcement-preview h3{margin:7px 0}
+.announcement-art{display:block;width:100%;height:auto;max-height:340px;object-fit:contain;background:#171815}
+.announcement-default{background:#171815;color:var(--sun);font-size:clamp(2rem,7vw,3rem);font-weight:900;letter-spacing:-.08em;min-height:116px;display:grid;align-content:center;justify-items:center}
+.announcement-default span{color:#fff;font-size:.7rem;letter-spacing:0;font-weight:500}
+.booking-actions{position:sticky;bottom:0;z-index:3;display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--paper);border-top:1px solid var(--line);padding:10px 0}
+.dialog-shell .booking-actions p{font-size:.82rem;font-weight:700;flex-basis:100%;margin:0;line-height:1.4}
+.booking-actions .button{min-height:46px;flex:1}
+.booking-actions .button:disabled{opacity:.5;cursor:not-allowed}
+.booking-actions .text-link{padding:8px;min-height:44px}
+#booking-result{scroll-margin-bottom:110px}
+#booking-result .button{margin-top:12px;white-space:normal;line-height:1.35}
+@media(max-width:540px){#announcement-fields{padding:10px}.booking-actions .button{flex-basis:100%}.calendar-month .calendar-day strong{font-size:.95rem}}
