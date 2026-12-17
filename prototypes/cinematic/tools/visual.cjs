@@ -20,7 +20,7 @@ const {pathToFileURL}=require('node:url'),path=require('node:path'),fs=require('
    assert.equal(await page.locator('.film-light').evaluate(e=>getComputedStyle(e).opacity),'0');
    assert.equal(await page.locator('.outline-draw').evaluate(e=>getComputedStyle(e).animationName),'none');
    assert.equal(await page.locator('.outline-spark').evaluate(e=>getComputedStyle(e).animationName),'none');
-   assert.equal(await page.locator('.window-glow').count(),5);
+   assert.equal(await page.locator('.window-glow').count(),6);
    assert.ok(await page.locator('.window-glow').evaluateAll(groups=>groups.every(e=>getComputedStyle(e).animationName==='none'&&Number(getComputedStyle(e).opacity)>.8)));
    assert.ok(await page.locator('.film-photo img').evaluate((e,w)=>e.currentSrc.endsWith(w<=720?'centar-mobile.webp':'centar.webp'),width));
    assert.equal(await page.locator('.studio-wave i').first().evaluate(e=>getComputedStyle(e).animationName),'none');
@@ -63,7 +63,7 @@ const {pathToFileURL}=require('node:url'),path=require('node:path'),fs=require('
    assert.equal(await motion.evaluate(e=>getComputedStyle(e).animationPlayState),'running');
   }
   const windows=page.locator('.window-glow');
-  assert.equal(await windows.count(),5);
+  assert.equal(await windows.count(),6);
   assert.ok(await windows.evaluateAll(groups=>groups.every((e,i)=>getComputedStyle(e).animationName==='window-awake'&&getComputedStyle(e).animationIterationCount==='1'&&(i===0||parseFloat(getComputedStyle(e).animationDelay)>parseFloat(getComputedStyle(groups[i-1]).animationDelay)))));
   await windows.evaluateAll(groups=>groups.forEach(e=>{e.getAnimations()[0].currentTime=0;}));
   assert.ok(await windows.evaluateAll(groups=>groups.every(e=>Number(getComputedStyle(e).opacity)<.01)));

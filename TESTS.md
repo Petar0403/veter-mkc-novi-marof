@@ -65,3 +65,7 @@ Stablo privatnog prijenosa a20e1d0 odgovara lokalnoj verziji 3001f23. Stablo jav
 - Provedeno: 16/16 postojećih testova pravila rezervacije i 65/65 provjera rasporeda. Sintaksa demo.js, browser.cjs i visual.cjs prolazi. Samostalni HTML: 408 149 B, 12 unutarnjih poveznica i 8 resursa.
 - Statički provjereni: 5 slojeva rasvjete, 3 identične putanje obrisa, dva WebP resursa 2400 × 1600 i 1200 × 800 (117 960 B i 40 184 B), ugradnja oba resursa u izvanmrežni HTML, CSS jednokratnih animacija i pauze. Ručno pregledana kontaktna ploča četiri RAW dekodiranja i obrada odabranog kadra.
 - Preglednički testovi pokrenuti s /usr/bin/chromium, ali pokretačka skripta nije našla izvršnu datoteku /usr/lib/chromium/chromium. Testovi stvarnog prikaza nisu izvršeni. Nema ponavljanja ni instalacije. Pripremljene provjere poravnanja fotografije i oba SVG sloja, mobilnog resursa, slijeda paljenja, smanjenog kretanja i pauze. Direktor treba potvrditi stvarni Chrome prikaz.
+
+## 17. prosinca 2026. · 0.5.4
+- Statički pregled novog obrisa na uvećanoj autorskoj fotografiji s koordinatnom mrežom i provjera donjeg desnog prozora. Šest slojeva, jednake putanje i šest rastućih odgoda provjereni. 81/81 logičkih testova, paket i sintaksa pripremljenih pregledničkih testova prolaze.
+- Preglednički test nije ponovno pokretan zbog potvrđene blokade 0.5.3. Stvarni prikaz i animaciju provjerava direktor na radnoj stanici.

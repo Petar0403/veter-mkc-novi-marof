@@ -1,4 +1,4 @@
-# MKCZ — Stara škola. Novi ritam. · razvojni koncept 0.5.3
+# MKCZ — Stara škola. Novi ritam. · razvojni koncept 0.5.4
 17. prosinca 2026. · Veter j.d.o.o.
 
 ## Pokretanje
@@ -7,7 +7,7 @@ Za samostalni HTML bez dodatnih datoteka iz korijena repozitorija pokreni:
 ```sh
 python prototypes/cinematic/tools/package.py
 ```
-Otvori `artifacts/MKCZ_Cinematic_0.5.3.html`. Nema instalacije ili mrežnog slanja obrazaca.
+Otvori `artifacts/MKCZ_Cinematic_0.5.4.html`. Nema instalacije ili mrežnog slanja obrazaca.
 
 ## Kreativni postupak
 Veter Smjer: između filmske fotografije, svijetlog zajedničkog prostora i kulturnog plakata direktor je odabrao filmski smjer. Prvi kadar koristi stvarno pročelje i snažnu tipografiju, s jasnim putem prema programu. Druga dva smjera nisu implementirana. Radni tipografski znak MKCZ nije odobren gradski identitet.
@@ -64,3 +64,6 @@ Iz četiri autorska CR2 kadra odabran je IMG_4784 zbog vidljivog krova i cjelovi
 Pet stvarnih prozora dobiva toplo svjetlo kroz ručno trasirane staklene plohe uz zadržavanje okvira. Svaki se pali jednom, od 1,75 do približno 6,34 s, s mekim prijelazom; ostali prozori ostaju tamni. To je dekorativna simulacija, ne prikaz stvarne rasvjete. Žuta putanja ručno prati novu geometriju i dijeli isti 3:2 koordinatni sustav s fotografijom i prozorima. Nepomični okvir reže sliku pri zumiranju. Ručna pauza zaustavlja prijelaze; smanjeno kretanje prikazuje mirnu osvijetljenu fotografiju. Na širokim zaslonima povećan je dopušteni maksimalni kadar, uz prilagođeno zatamnjenje za tekst; na mobilnom je zaseban lakši resurs istog omjera.
 
 Kalendar, rezervacije, ostale slike i sadržaj nisu mijenjani. Pregled u lokalnom Chromeu/Edgeu potreban je za vizualni prihvat. Samostalni HTML izrađuje se postojećim package.py; testovi videa/pokreta pripremljeni su u visual.cjs. 
+
+## 0.5.4 — korekcija obrisa i šestog prozora
+Prema snimci direktora obris je ponovno trasiran po rubovima izvornog kadra s uvećanom koordinatnom mrežom: pregibi krova, oba dimnjaka, vrhovi i desni rub pročelja. Dodan je donji krajnji desni prozor, s odvojenim staklima i izuzetim deblom stabla; pali se posljednji od 6,05 s i završava oko 7,2 s. Mali tavanski prozor ostaje taman. Fotografije, raspored i funkcionalnost nepromijenjeni.
