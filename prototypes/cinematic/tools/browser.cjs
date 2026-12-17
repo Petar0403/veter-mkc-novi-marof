@@ -14,7 +14,7 @@ const {pathToFileURL}=require('node:url'),path=require('node:path');
  const el=s=>page.locator(s),click=s=>el(s).click(),msg=async(s,word)=>assert.ok((await el(s).innerText()).includes(word),s+' '+word);
  const close=async()=>{await page.keyboard.press('Escape');await el('dialog').waitFor({state:'hidden'})};
  const fits=async s=>assert.ok(await el(s).evaluate(e=>e.scrollWidth<=e.clientWidth+1),s+' izvan prikaza');
- await page.goto(pathToFileURL(path.resolve(width===1440?'prototypes/cinematic/index.html':'artifacts/MKCZ_Cinematic_0.5.5.html')).href);
+ await page.goto(pathToFileURL(path.resolve(width===1440?'prototypes/cinematic/index.html':'artifacts/MKCZM_Cinematic_0.5.6.html')).href);
  await page.locator('.space-photo').scrollIntoViewIfNeeded(); await page.evaluate(async()=>{for(const i of document.images)await i.decode()}); await page.evaluate(()=>window.scrollTo(0,0));
  await fits('html');assert.ok(await page.evaluate(()=>[...document.images].every(i=>i.naturalWidth>0)));
  await click('.hero-reserve');await fits('dialog');assert.equal(await el('#booking-form').isVisible(),true);await close();
@@ -23,7 +23,7 @@ const {pathToFileURL}=require('node:url'),path=require('node:path');
  await click('[data-slide="film"]');await msg('.featured','kratkog filma');await click('.featured');await fits('dialog');
  await click('#join-form [type=submit]');await msg('#join-result','zabilježena');
  await click('#join-form [type=submit]');await msg('#join-result','otkazana');
- const [file]=await Promise.all([page.waitForEvent('download'),click('[data-save-event]')]);assert.equal(file.suggestedFilename(),'mkc-ogled-film.ics');await close();
+ const [file]=await Promise.all([page.waitForEvent('download'),click('[data-save-event]')]);assert.equal(file.suggestedFilename(),'mkczm-ogled-film.ics');await close();
  if(mobile){await click('.menu-toggle');await page.keyboard.press('Escape');assert.equal(await el('.menu-toggle').getAttribute('aria-expanded'),'false');await click('.menu-toggle')}
  await click('.reserve');await fits('dialog');await click('[data-hour="17"]');
  const submit='#booking-form [type=submit]';

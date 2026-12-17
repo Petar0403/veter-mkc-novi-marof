@@ -15,6 +15,10 @@ const {pathToFileURL}=require('node:url'),path=require('node:path'),fs=require('
    await page.evaluate(()=>window.scrollTo(0,0));
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),width+' px: vodoravno prelijevanje');
    assert.equal(await page.locator('h1').innerText(),'Stara škola.\nNovi ritam.');
+   assert.equal(await page.locator('#info-title').textContent(),'Česta pitanja.');
+   assert.equal(await page.locator('.site-header .cinema-wordmark').innerText(),'MKCZM');
+   assert.equal(await page.locator('.site-footer .cinema-wordmark').innerText(),'MKCZM');
+   assert.ok(await page.locator('.site-header').evaluate(e=>e.scrollWidth<=e.clientWidth+1));
    assert.equal(await page.locator('.motion').isVisible(),false);
    assert.equal(await page.locator('.film-frame').evaluate(e=>getComputedStyle(e).animationName),'none');
    assert.equal(await page.locator('.film-light').evaluate(e=>getComputedStyle(e).opacity),'0');

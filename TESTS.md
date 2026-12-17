@@ -74,3 +74,6 @@ Stablo privatnog prijenosa a20e1d0 odgovara lokalnoj verziji 3001f23. Stablo jav
 - Uspoređeni RAW natpisi s kontroliranom ekspozicijom i detalji prije/poslije retuša. Statički pregled šest osvijetljenih maski preko retuširane fotografije; provjera 6 odgoda, 3 tonaliteta i 2 WebP resursa u dopuštenim veličinama. Prikaz maski nije stvarni render CSS animacije.
 - 81/81 logičkih testova, paket (423 423 B, 12 poveznica/8 resursa), sintaksa pripremljenih pregledničkih testova prolaze. Fotografija je ostala istog omjera; putanja žutog obrisa nepromijenjena.
 - Preglednički test nije ponovno pokretan zbog prethodno potvrđene blokade. Lokalni Chrome pregled, čitljivost natpisa pod bočnim zatamnjenjem i izgled prijelaza čekaju potvrdu direktora.
+
+## 17. prosinca 2026. · 0.5.6
+- Statička provjera: MKCZM u naslovu, dvama logotipima i JS oznakama, razmak u FAQ naslovu, noindex zadržan. Sintaktička provjera demo.js i pripremljenih pregledničkih skripti prolazi. Logika rezervacije/rasporeda nije mijenjana; 81 prethodnih testova nije ponavljan zbog nedostupnog izvršnog okruženja. Mobilni pregled čeka potvrdu direktora.

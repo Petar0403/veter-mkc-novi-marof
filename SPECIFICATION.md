@@ -48,3 +48,6 @@ Direktor traži noćnu fotografiju centra i izražajniju prezentaciju te provjer
 
 ## Dopuna 16. prosinca 2026. · MKCZ 0.3.0 (razvojni koncept)
 Direktor je odabrao filmski smjer „Stara škola. Novi ritam.” i potvrdio prava uporabe vlastitih fotografija IMG_4646 i IMG_4648. Fotografije su privremene do novog RAW fotografiranja. MKCZ je radna oznaka. Odvojeni lokalni prototip nalazi se u prototypes/cinematic; do korisničkog prihvata ne mijenjaju se src, dist, WordPress ili javna demonstracija. Očuvati oglednu programsku logiku, pristupačnost i oznake testnog sadržaja.
+
+## Dopuna 17. prosinca 2026. · MKCZM 0.5.6
+Direktor odredio novu radnu oznaku MKCZM; primjenjuje se na svim vidljivim pozicijama filmskog ogleda, uz ispravak mobilnog naslova „Česta pitanja”. Identitet i dalje nije službeno potvrđen od Grada.

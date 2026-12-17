@@ -1,4 +1,4 @@
-# MKCZ — Stara škola. Novi ritam. · razvojni koncept 0.5.5
+# MKCZM — Stara škola. Novi ritam. · razvojni koncept 0.5.6
 17. prosinca 2026. · Veter j.d.o.o.
 
 ## Pokretanje
@@ -7,10 +7,10 @@ Za samostalni HTML bez dodatnih datoteka iz korijena repozitorija pokreni:
 ```sh
 python prototypes/cinematic/tools/package.py
 ```
-Otvori `artifacts/MKCZ_Cinematic_0.5.5.html`. Nema instalacije ili mrežnog slanja obrazaca.
+Otvori `artifacts/MKCZM_Cinematic_0.5.6.html`. Nema instalacije ili mrežnog slanja obrazaca.
 
 ## Kreativni postupak
-Veter Smjer: između filmske fotografije, svijetlog zajedničkog prostora i kulturnog plakata direktor je odabrao filmski smjer. Prvi kadar koristi stvarno pročelje i snažnu tipografiju, s jasnim putem prema programu. Druga dva smjera nisu implementirana. Radni tipografski znak MKCZ nije odobren gradski identitet.
+Veter Smjer: između filmske fotografije, svijetlog zajedničkog prostora i kulturnog plakata direktor je odabrao filmski smjer. Prvi kadar koristi stvarno pročelje i snažnu tipografiju, s jasnim putem prema programu. Druga dva smjera nisu implementirana. Radni tipografski znak MKCZM nije odobren gradski identitet.
 Veter Pokret: spokojan početni kadar → jednokratno otkrivanje pročelja (1,65 s, skaliranje/prozirnost) → prirodan prijelaz prema programu. Diskretna promjena položaja prati miš na širem zaslonu. Sve akcije vidljive odmah; bez preuzimanja pomicanja i bez zvuka. Dodir ima miran kadar, a smanjeno kretanje i ručno zaustavljanje poništavaju pokrete.
 Veter Kritika: pregled stvarnih desktop i mobilnih snimaka nije dovršen zbog nedostupnog izvršnog Chromiuma i zabrane lokalnih URL-ova u povezanom pregledniku. Design Score: neocijenjeno do stvarnog prikaza.
 
@@ -72,3 +72,6 @@ Prema snimci direktora obris je ponovno trasiran po rubovima izvornog kadra s uv
 Prema odobrenju direktora korištena je klasična lokalna RAW obrada. Za zadržavanje stvarnog natpisa, ploha slova iz tamnije ekspozicije IMG_4785.CR2 lokalno je afino poravnata na isti natpis u osnovnom kadru IMG_4784.CR2. Korigiran je ljubičasti odsjaj u neutralnije bijelo svjetlo; nije korišten novoiscrtan, generiran ili pretipkan natpis. Na donjem pročelju primijenjena je umjerena lokalna oštrina. Stablo ispred donjeg desnog prozora uklonjeno je maskiranim kloniranjem okolnih stvarnih piksela fasade, prozora, temelja i tla. Riječ je o retuširanoj fotografiji, ne dokumentarnom prikazu zgrade bez stabla.
 
 Kadar i koordinatni prostor 3:2 ostali su jednaki, pa je žuti obris nepromijenjen. U svih šest prozora precizirane su unutarnje plohe stakala, ukinuta je maska stabla, uvedene su tri bliske tople nijanse i umjerene razlike intenziteta. Redoslijed i trajanje paljenja, smanjeno kretanje te pauza zadržani. Blago ublaženo bočno zatamnjenje radi vidljivosti natpisa. WebP izlazi: 2400 × 1600 (127 040 B), 1200 × 800 (41 176 B). Izvornici ostaju izvan repozitorija.
+
+## 0.5.6 — naziv MKCZM i mobilni naslov
+Radna oznaka MKCZM usklađena je u naslovu kartice, zaglavlju, podnožju, oglednim najavama, izvorima, kalendarskom izvozu i ikoni ZM. Mobilni naslov „Česta pitanja.” zadržava razmak pri skrivanju prijeloma retka. Duljina oznake prilagođena uskim zaslonima. Funkcionalna logika i fotografije nepromijenjene.
