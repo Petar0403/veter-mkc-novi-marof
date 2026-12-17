@@ -102,3 +102,7 @@
 - Polazni privatni commit 966af067194dd172a2e3d912e123e94bc5a5ea88; javni 62e56c19cf6b0b0f3c51856ae11afe11a848b4ba. Direktor odobrio naziv MKCZM i popravak spojenoga mobilnog naslova, s javnom objavom. Prethodna objava 0.5.5 potvrđena uspješnim Pages postupkom.
 - Promijenjeni samo vidljiva oznaka i povezani izvozi, ikona ZM, razmak FAQ naslova i veličina oznake za uske zaslone. Fotografije, raspored i logika rezervacija nepromijenjeni. Statičke provjere i JS sintaksa prolaze; preglednički i logički testovi nisu ponovno pokrenuti (radno okruženje nedostupno). Projektna pravila u repozitoriju i pravila iz prethodnog rada uvažena, aktualne učitane projektne datoteke nedostupne u ovoj sesiji. Kvota nije izmjerena.
 - Sljedeći zadatak: na mobitelu osvježiti https://petar0403.github.io/mkc-novi-marof-ogled/cinematic/ i provjeriti MKCZM i naslov Česta pitanja. Za radnu stanicu Fetch/Pull origin na cinematic-0.3.0. Stari korijenski ogled i veter.hr netaknuti.
+
+## 17. prosinca 2026. · MKCZM 0.5.7
+- Na zahtjev direktora smanjena debljina sva tri SVG sloja obrisa za 50 % na zaslonima do 720 px: 1.05, 1.45, 1.9. Desktop, putanja, smjer, sjaj i trajanje nepromijenjeni. Statički potvrđene vrijednosti i jednakost polaznog CSS-a privatnog i javnog ogleda; stvarni mobilni prikaz nije testiran.
+- Privatni commit e2773a8dc5bc141957093371b163337a001aac86; javni commit 67e759e85febc07496ac37a111c9d2ce2e589dab. Kvota nije izmjerena. Sljedeće: provjera na telefonu i Fetch/Pull origin na cinematic-0.3.0. Bez daljnjeg razvoja.
