@@ -14,7 +14,7 @@ const {pathToFileURL}=require('node:url'),path=require('node:path');
  const el=s=>page.locator(s),click=s=>el(s).click(),msg=async(s,word)=>assert.ok((await el(s).innerText()).includes(word),s+' '+word);
  const close=async()=>{await page.keyboard.press('Escape');await el('dialog').waitFor({state:'hidden'})};
  const fits=async s=>assert.ok(await el(s).evaluate(e=>e.scrollWidth<=e.clientWidth+1),s+' izvan prikaza');
- await page.goto(pathToFileURL(path.resolve(width===1440?'prototypes/cinematic/index.html':'artifacts/MKCZ_Cinematic_0.5.4.html')).href);
+ await page.goto(pathToFileURL(path.resolve(width===1440?'prototypes/cinematic/index.html':'artifacts/MKCZ_Cinematic_0.5.5.html')).href);
  await page.locator('.space-photo').scrollIntoViewIfNeeded(); await page.evaluate(async()=>{for(const i of document.images)await i.decode()}); await page.evaluate(()=>window.scrollTo(0,0));
  await fits('html');assert.ok(await page.evaluate(()=>[...document.images].every(i=>i.naturalWidth>0)));
  await click('.hero-reserve');await fits('dialog');assert.equal(await el('#booking-form').isVisible(),true);await close();

@@ -85,3 +85,9 @@
 - Direktor je u lokalnom Chromeu prijavio odstupanja obrisa krova i neosvijetljen donji desni prozor. Korekcija obuhvaća samo precizniju putanju i šesti prozor; fotografija i ostali sadržaji nepromijenjeni.
 - 81/81 logičkih testova, provjera paketa, sintaksa i statičke provjere prolaze; vizualno poravnanje provjereno na uvećanoj fotografiji, ne u pregledniku. Prethodna blokada Chromiuma nije ponovno ispitivana. Kvota nije izmjerena; jedan agent, terminal/GitHub, bez novih ovisnosti.
 - Sljedeći zadatak: Fetch/Pull origin na cinematic-0.3.0; Ctrl+F5 u Chromeu; provjeriti obris oba krova i šest prozora unutar prvih 8 s. Javna stranica i WordPress ostaju nepromijenjeni.
+
+## 17. prosinca 2026. · MKCZ Cinematic 0.5.5
+- Polazni potvrđeni commit 45299c86c8389f763715eef5df66cf95deac7d8c, privatna grana cinematic-0.3.0. Specifikacija, razvojni i AI standard v1.0; direktor je odobrio klasičnu lokalnu obradu i High.
+- Dovršeno: poravnavanje i prijenos stvarnog LED natpisa s slabije eksponiranog autorskog IMG_4785.CR2 na osnovni kadar IMG_4784.CR2, neutralnija boja i lokalna oštrina donjeg dijela; uklonjeno stablo maskiranim kloniranjem stvarnih piksela. Ručno precizirane maske šest prozora, varijacije topline i intenziteta, umjereno ublaženo bočno zatamnjenje. Žuta putanja, kamera i funkcionalna logika nepromijenjene. WebP ukupno 168 216 B; bez RAW izvornika u Gitu.
+- 81/81 logičkih testova, sintaksa, statička provjera i paket prolaze. Pregled uvećanih fotografskih detalja i statička simulacija maski obavljeni; preglednički test nije ponavljan zbog potvrđene nedostupnosti izvršnog Chromiuma. Jedan agent, terminal/GitHub, bez novih ovisnosti ili troškova. Kvota nije izmjerena.
+- Sljedeći zadatak: na radnoj stanici u GitHub Desktopu Fetch/Pull origin s cinematic-0.3.0, Ctrl+F5 u Chromeu; provjeriti natpis, uklonjeno stablo, svih šest osvijetljenih prozora i čitljivost teksta, potvrditi izgled. Nema javne objave, spajanja s mainom ili WordPress izmjena.

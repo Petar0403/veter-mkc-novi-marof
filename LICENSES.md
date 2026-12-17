@@ -19,3 +19,6 @@ Obje fotografije u prototypes/cinematic/assets (centar.webp iz IMG_4646 i ulaz.w
 
 ## 0.5.3 (17.12.2026.)
 Pročelje je zamijenjeno autorskom fotografijom IMG_4784.CR2 iz arhive direktora IMG_4785.zip; korisnik je potvrdio prava korištenja vlastitih fotografija. Obje web inačice izvedene su iz istog RAW kadra. Progresivno svjetlo i putanja su dekorativni autorski slojevi. Izvornici nisu preneseni u Git.
+
+## 0.5.5 (17.12.2026.)
+Dorada istog autorskog kadra: lokalno poravnana stvarna slova s autorske tamnije RAW fotografije IMG_4785.CR2; klasični retuš stabla i korekcija oštrine. Nema generativne obrade, vanjskih fotografija, fontova ni novih licencnih obveza.

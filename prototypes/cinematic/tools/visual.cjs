@@ -21,7 +21,7 @@ const {pathToFileURL}=require('node:url'),path=require('node:path'),fs=require('
    assert.equal(await page.locator('.outline-draw').evaluate(e=>getComputedStyle(e).animationName),'none');
    assert.equal(await page.locator('.outline-spark').evaluate(e=>getComputedStyle(e).animationName),'none');
    assert.equal(await page.locator('.window-glow').count(),6);
-   assert.ok(await page.locator('.window-glow').evaluateAll(groups=>groups.every(e=>getComputedStyle(e).animationName==='none'&&Number(getComputedStyle(e).opacity)>.8)));
+   assert.ok(await page.locator('.window-glow').evaluateAll(groups=>groups.every(e=>getComputedStyle(e).animationName==='none'&&Math.abs(Number(getComputedStyle(e).opacity)-Number(getComputedStyle(e).getPropertyValue('--light-level')))<.02)));
    assert.ok(await page.locator('.film-photo img').evaluate((e,w)=>e.currentSrc.endsWith(w<=720?'centar-mobile.webp':'centar.webp'),width));
    assert.equal(await page.locator('.studio-wave i').first().evaluate(e=>getComputedStyle(e).animationName),'none');
    for(const selector of ['.program','.spaces','.studio','.youth','.about','.info']){
@@ -90,7 +90,7 @@ const {pathToFileURL}=require('node:url'),path=require('node:path'),fs=require('
   assert.equal(await page.locator('.motion').getAttribute('aria-pressed'),'false');
   for(const selector of ['.film-frame','.film-light','.outline-draw','.outline-spark','.window-glow:nth-of-type(1)'])assert.equal(await page.locator(selector).evaluate(e=>getComputedStyle(e).animationPlayState),'running');
   await windows.evaluateAll(groups=>groups.forEach(e=>{const a=e.getAnimations()[0];if(a)a.finish();}));
-  assert.ok(await windows.evaluateAll(groups=>groups.every(e=>Number(getComputedStyle(e).opacity)>.8)));
+  assert.ok(await windows.evaluateAll(groups=>groups.every(e=>Math.abs(Number(getComputedStyle(e).opacity)-Number(getComputedStyle(e).getPropertyValue('--light-level')))<.02)));
   const bar=page.locator('.studio-wave i').first();
   const studio=page.locator('.studio-visual');
   assert.equal(await bar.evaluate(e=>getComputedStyle(e).animationPlayState),'paused');
