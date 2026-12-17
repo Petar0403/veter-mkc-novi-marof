@@ -1,5 +1,5 @@
-# MKCZ — Stara škola. Novi ritam. · razvojni koncept 0.5.2
-16. prosinca 2026. · Veter j.d.o.o.
+# MKCZ — Stara škola. Novi ritam. · razvojni koncept 0.5.3
+17. prosinca 2026. · Veter j.d.o.o.
 
 ## Pokretanje
 Otvori `index.html` iz ove mape u Chromeu ili Edgeu. Sve su slike i skripte lokalne.
@@ -7,7 +7,7 @@ Za samostalni HTML bez dodatnih datoteka iz korijena repozitorija pokreni:
 ```sh
 python prototypes/cinematic/tools/package.py
 ```
-Otvori `artifacts/MKCZ_Cinematic_0.5.2.html`. Nema instalacije ili mrežnog slanja obrazaca.
+Otvori `artifacts/MKCZ_Cinematic_0.5.3.html`. Nema instalacije ili mrežnog slanja obrazaca.
 
 ## Kreativni postupak
 Veter Smjer: između filmske fotografije, svijetlog zajedničkog prostora i kulturnog plakata direktor je odabrao filmski smjer. Prvi kadar koristi stvarno pročelje i snažnu tipografiju, s jasnim putem prema programu. Druga dva smjera nisu implementirana. Radni tipografski znak MKCZ nije odobren gradski identitet.
@@ -57,3 +57,10 @@ Ogledni termini imaju trajanje 1–4 sata, pri čemu se provjerava cijeli raspon
 Lokalno se prihvaća JPG, PNG ili WebP do 25 MiB, uz provjeru formata po zaglavlju i dekodiranje do 80 megapiksela. Vizual se ponovno kodira u JPEG, počevši od najdulje stranice 1600 px i kvalitete .88; ako je potrebno, smanjuju se kvaliteta i dimenzije do cilja najviše 400 KiB. Ako cilj ne može biti dostignut, datoteka se odbija. Informacija o stvarnoj veličini izlaza vidljiva je u obrascu. Zadržava se samo optimizirani primjerak u memoriji, uz zamjenu i uklanjanje. Odobrene najave s plakatima pojavljuju se u kalendaru i aktualnom/nadolazećem programu. Uređivanje najave čuva termin; odobrenje izmjena je zasebna ogledna radnja.
 
 Simulirani sat počinje 15.2.2027. i napreduje kako vrijeme prolazi. Provjera svakih 30 sekundi uklanja istekle ogledne termine, javne najave, prijave i njihove vizuale iz memorije i prikaza. U kalendaru „Simuliraj istek termina” omogućuje jednokratno pomicanje oglednog sata do 21 h odabranog dana radi demonstracije. Osvježavanje vraća početni ogled. Stvarni sustav još nema poslužiteljsko spremište, automatiziranu obradu, periodičan posao brisanja medija ni sigurnu evidenciju. Za produkciju zasebno definirati rokove čuvanja rezervacijske evidencije i fizičko brisanje vizuala s poslužitelja.
+
+## 0.5.3 — večernji kadar i paljenje svjetala
+Iz četiri autorska CR2 kadra odabran je IMG_4784 zbog vidljivog krova i cjelovitog pročelja. RAW je dekodiran lokalno (ImageMagick/LibRaw), uz podizanje sjena i srednjih tonova te blažu korekciju svijetlih dijelova; nema generirane arhitekture. Izlazi su centar.webp (2400 × 1600, 117 960 B) i centar-mobile.webp (1200 × 800, 40 184 B), bez metapodataka izvornika. Izvornici ostaju izvan Gita.
+
+Pet stvarnih prozora dobiva toplo svjetlo kroz ručno trasirane staklene plohe uz zadržavanje okvira. Svaki se pali jednom, od 1,75 do približno 6,34 s, s mekim prijelazom; ostali prozori ostaju tamni. To je dekorativna simulacija, ne prikaz stvarne rasvjete. Žuta putanja ručno prati novu geometriju i dijeli isti 3:2 koordinatni sustav s fotografijom i prozorima. Nepomični okvir reže sliku pri zumiranju. Ručna pauza zaustavlja prijelaze; smanjeno kretanje prikazuje mirnu osvijetljenu fotografiju. Na širokim zaslonima povećan je dopušteni maksimalni kadar, uz prilagođeno zatamnjenje za tekst; na mobilnom je zaseban lakši resurs istog omjera.
+
+Kalendar, rezervacije, ostale slike i sadržaj nisu mijenjani. Pregled u lokalnom Chromeu/Edgeu potreban je za vizualni prihvat. Samostalni HTML izrađuje se postojećim package.py; testovi videa/pokreta pripremljeni su u visual.cjs. 

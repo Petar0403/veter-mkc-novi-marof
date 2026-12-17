@@ -20,6 +20,9 @@ const {pathToFileURL}=require('node:url'),path=require('node:path'),fs=require('
    assert.equal(await page.locator('.film-light').evaluate(e=>getComputedStyle(e).opacity),'0');
    assert.equal(await page.locator('.outline-draw').evaluate(e=>getComputedStyle(e).animationName),'none');
    assert.equal(await page.locator('.outline-spark').evaluate(e=>getComputedStyle(e).animationName),'none');
+   assert.equal(await page.locator('.window-glow').count(),5);
+   assert.ok(await page.locator('.window-glow').evaluateAll(groups=>groups.every(e=>getComputedStyle(e).animationName==='none'&&Number(getComputedStyle(e).opacity)>.8)));
+   assert.ok(await page.locator('.film-photo img').evaluate((e,w)=>e.currentSrc.endsWith(w<=720?'centar-mobile.webp':'centar.webp'),width));
    assert.equal(await page.locator('.studio-wave i').first().evaluate(e=>getComputedStyle(e).animationName),'none');
    for(const selector of ['.program','.spaces','.studio','.youth','.about','.info']){
     assert.ok(await page.locator(selector).evaluate(e=>e.scrollWidth<=e.clientWidth+1),width+' px: '+selector+' prelijeva');
@@ -41,8 +44,7 @@ const {pathToFileURL}=require('node:url'),path=require('node:path'),fs=require('
    assert.ok(controls.arrows.every(Boolean),width+' × '+height+': stisnuta strelica');
    const geometry=await page.evaluate(()=>{
     const a=document.querySelector('.film-photo img').getBoundingClientRect();
-    const b=document.querySelector('.film-outline').getBoundingClientRect();
-    return Math.max(Math.abs(a.x-b.x),Math.abs(a.y-b.y),Math.abs(a.width-b.width),Math.abs(a.height-b.height));
+    return Math.max(...['.film-outline','.film-windows'].map(sel=>{const b=document.querySelector(sel).getBoundingClientRect();return Math.max(Math.abs(a.x-b.x),Math.abs(a.y-b.y),Math.abs(a.width-b.width),Math.abs(a.height-b.height));}));
    });
    assert.ok(geometry<1,width+' px: obris nije poravnat s fotografijom');
    assert.deepEqual(errors,[]);
@@ -60,6 +62,11 @@ const {pathToFileURL}=require('node:url'),path=require('node:path'),fs=require('
    assert.equal(await motion.evaluate(e=>getComputedStyle(e).animationName),name);
    assert.equal(await motion.evaluate(e=>getComputedStyle(e).animationPlayState),'running');
   }
+  const windows=page.locator('.window-glow');
+  assert.equal(await windows.count(),5);
+  assert.ok(await windows.evaluateAll(groups=>groups.every((e,i)=>getComputedStyle(e).animationName==='window-awake'&&getComputedStyle(e).animationIterationCount==='1'&&(i===0||parseFloat(getComputedStyle(e).animationDelay)>parseFloat(getComputedStyle(groups[i-1]).animationDelay)))));
+  await windows.evaluateAll(groups=>groups.forEach(e=>{e.getAnimations()[0].currentTime=0;}));
+  assert.ok(await windows.evaluateAll(groups=>groups.every(e=>Number(getComputedStyle(e).opacity)<.01)));
   const clip=page.locator('.film');
   const fixed=await clip.boundingBox();
   assert.equal(await clip.evaluate(e=>getComputedStyle(e).overflow),'hidden');
@@ -78,10 +85,12 @@ const {pathToFileURL}=require('node:url'),path=require('node:path'),fs=require('
   await page.locator('.motion').click();
   assert.equal(await page.locator('.motion').getAttribute('aria-pressed'),'true');
   assert.equal(await page.locator('.film-frame').evaluate(e=>e.style.translate),'');
-  for(const selector of ['.film-frame','.film-light','.outline-draw','.outline-spark'])assert.equal(await page.locator(selector).evaluate(e=>getComputedStyle(e).animationPlayState),'paused');
+  for(const selector of ['.film-frame','.film-light','.outline-draw','.outline-spark','.window-glow:nth-of-type(1)'])assert.equal(await page.locator(selector).evaluate(e=>getComputedStyle(e).animationPlayState),'paused');
   await page.locator('.motion').click();
   assert.equal(await page.locator('.motion').getAttribute('aria-pressed'),'false');
-  for(const selector of ['.film-frame','.film-light','.outline-draw','.outline-spark'])assert.equal(await page.locator(selector).evaluate(e=>getComputedStyle(e).animationPlayState),'running');
+  for(const selector of ['.film-frame','.film-light','.outline-draw','.outline-spark','.window-glow:nth-of-type(1)'])assert.equal(await page.locator(selector).evaluate(e=>getComputedStyle(e).animationPlayState),'running');
+  await windows.evaluateAll(groups=>groups.forEach(e=>{const a=e.getAnimations()[0];if(a)a.finish();}));
+  assert.ok(await windows.evaluateAll(groups=>groups.every(e=>Number(getComputedStyle(e).opacity)>.8)));
   const bar=page.locator('.studio-wave i').first();
   const studio=page.locator('.studio-visual');
   assert.equal(await bar.evaluate(e=>getComputedStyle(e).animationPlayState),'paused');

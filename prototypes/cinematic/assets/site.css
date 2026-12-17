@@ -585,7 +585,8 @@ body:has(.night) .site-header {background:linear-gradient(180deg,#121310f5,#1213
    Postotci sidrenja zadržavaju prethodni object-position na svim širinama. */
 .film-frame {container-type:size;--photo-x:49%;--photo-y:53%;}
 .film-photo {position:absolute;width:max(100%,150cqh);height:max(100%,66.6666667cqw);left:var(--photo-x);top:var(--photo-y);transform:translate(calc(-1 * var(--photo-x)),calc(-1 * var(--photo-y)));}
-.film-photo>img {display:block;height:100%;width:100%;object-fit:cover;filter:saturate(.88) contrast(1.02);}
+.film-photo>picture {display:block;width:100%;height:100%;}
+.film-photo img {display:block;height:100%;width:100%;object-fit:cover;filter:saturate(.88) contrast(1.02);}
 .film-outline {position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:1;color:var(--sun);}
 .film-outline path {stroke:currentColor;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;}
 .outline-rest {opacity:.40;filter:drop-shadow(0 0 2px #ffd94b80);}
@@ -635,7 +636,7 @@ body:has(.night) .site-header {background:linear-gradient(180deg,#121310f5,#1213
    fotografski kadar se mijenja, tekst i navigacija ostaju nepomični. */
 @media(prefers-reduced-motion:no-preference) {
  .film-frame {animation:cinema-camera 9s ease-in-out infinite alternate;}
- .film-photo>img {animation:cinema-reveal 1.65s cubic-bezier(.16,1,.3,1) both;}
+ .film-photo {animation:cinema-reveal 1.65s cubic-bezier(.16,1,.3,1) both;}
  .film-light {animation:cinema-light 7s ease-in-out infinite alternate;}
  .outline-draw {animation:cinema-outline 12s cubic-bezier(.42,0,.2,1) .65s infinite;}
  .outline-spark {animation:cinema-spark 12s cubic-bezier(.42,0,.2,1) .65s infinite;}
@@ -1126,3 +1127,27 @@ body{background:var(--paper)}
 .expiry-demo .text-link{min-height:44px}
 .dialog-shell #announcement-edit-form{margin-top:20px}
 @media(max-width:540px){#upcoming-program .upcoming-events{grid-template-columns:1fr}.booking-actions .button{width:100%}.event-main>.announcement-art{max-width:100%}.dialog-shell .booking-actions p{font-size:.77rem}}
+
+
+/* 0.5.3 — autorski RAW kadar, prozori i putanja dijele isti koordinatni sustav. */
+.film-windows {position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;mix-blend-mode:screen;overflow:hidden;}
+.window-glow {opacity:.85;}
+.film-outline {z-index:2;}
+.film-outline .outline-rest {opacity:.50;stroke-width:2.1;}
+.film-outline .outline-draw {stroke-width:2.9;}
+.film-outline .outline-spark {stroke-width:3.8;}
+.film-light {background:radial-gradient(ellipse 32% 17% at 30% 73%,#f4cf8838 0%,transparent 100%);}
+@media(prefers-reduced-motion:no-preference) {
+ .window-glow {animation:window-awake 1.15s ease-out var(--light-delay) both;}
+ @keyframes window-awake {from {opacity:0;} to {opacity:.85;}}
+ .still .window-glow,.still .film-photo {animation-play-state:paused!important;}
+}
+@media screen and (min-width:901px) and (aspect-ratio > 9/10) {
+ .film {width:min(85%,2160px,147svh);inset:48% 0 auto auto;}
+ .film:after {background:linear-gradient(90deg,#121310 0%,#121310db 11%,#12131038 34%,transparent 51%,transparent 91%,#121310 100%),linear-gradient(180deg,#121310 0%,transparent 14%,transparent 86%,#121310 100%);}
+}
+@media screen and (max-width:900px),screen and (max-aspect-ratio:9/10) {
+ .night-sky {aspect-ratio:3/2;min-height:0;}
+ .film-frame {--photo-x:50%;--photo-y:50%;}
+ .night-sky:after {background:linear-gradient(180deg,#121310 0%,transparent 12%,transparent 88%,#121310 100%);}
+}
