@@ -39,3 +39,6 @@ Razvojni kod i tema spremljeni su u [privatni repozitorij](https://github.com/Pe
 3. Za objavu nove verzije prenijeti samo provjereni sadržaj dist u javni repozitorij, provjeriti GitHub Actions i otvoriti javnu poveznicu.
 
 Projekt Sites ostao je bez objavljene verzije. Poslovna dokumentacija čuva se zasebno. Za daljnju provjeru testirati prikaz na fizičkom mobitelu i instalirati temu u testni WordPress. Vidi PROGRESS.md i TESTS.md.
+
+## Zasebni koncept MKCZ 0.3.0
+Na razvojnoj grani s filmskim konceptom otvori `prototypes/cinematic/index.html`; bez instalacije. Samostalni HTML gradi se naredbom `python prototypes/cinematic/tools/package.py`. Ne mijenja postojeći dist, temu niti javnu objavu. Provjere i ograničenja navedeni su u TESTS.md; smjer čeka odobrenje.
